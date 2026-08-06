@@ -1,7 +1,65 @@
-export const Footer = () => {
-    return (
-        <div>
+import Image from "next/image";
+import Link from "next/link";
 
-        </div>
-    );
+import styles from "./footer.module.scss";
+
+const socialLinks = [
+  { href: "https://vk.com", icon: "/vk.svg", label: "ВКонтакте" },
+  { href: "https://facebook.com", icon: "/facebook.svg", label: "Facebook" },
+  { href: "https://instagram.com", icon: "/instagram.svg", label: "Instagram" },
+  { href: "https://youtube.com", icon: "/youtube.svg", label: "YouTube" },
+  { href: "https://telegram.org", icon: "/telegram.svg", label: "Telegram" },
+  { href: "https://tiktok.com", icon: "/tiktok.svg", label: "TikTok" },
+  { href: "https://x.com", icon: "/twitter.svg", label: "X" },
+] as const;
+
+export const Footer = () => {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.content}>
+        <Link className={styles.logoLink} href="/" aria-label="Sporthub — главная страница">
+          <span>sport</span>
+          <span>hub</span>
+        </Link>
+
+        <nav className={styles.navigation} aria-label="Навигация в подвале">
+          <Link href="/about">О проекте</Link>
+          <Link href="mailto:info@sporthub.news">Обратная связь</Link>
+        </nav>
+
+        <address className={styles.advertisement}>
+          <span>Реклама:</span>
+          <a href="mailto:ads@sporthub.news">ads@sporthub.news</a>
+        </address>
+
+        <ul className={styles.socials} aria-label="Sporthub в социальных сетях">
+          {socialLinks.map((socialLink) => (
+            <li key={socialLink.label}>
+              <a
+                className={styles.socialLink}
+                href={socialLink.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={socialLink.label}
+              >
+                <Image src={socialLink.icon} alt="" width={24} height={24} />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <small className={styles.copyright}>© 2022 «Спортхаб»</small>
+
+        <a
+          className={styles.developer}
+          href="https://pras.by"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Image src="/pras-logo.svg" alt="PRAS" width={73} height={17} />
+          <span>Разработка сайта — компания PRAS</span>
+        </a>
+      </div>
+    </footer>
+  );
 };
