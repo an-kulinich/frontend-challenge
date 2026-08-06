@@ -20,6 +20,10 @@ body {
   overflow-x: hidden;
 }
 
+main {
+  flex: 1;
+}
+
 body {
   min-height: 100%;
   display: flex;

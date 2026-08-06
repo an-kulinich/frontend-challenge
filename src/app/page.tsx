@@ -1,11 +1,7 @@
-import { Header } from "@/widgets/header/Header";
-import { Footer } from "@/widgets/footer/Footer";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return (
-    <>
-      <Header />
-      <Footer />
-    </>
-  );
+import { defaultLocale } from "@/lib/i18n/routing";
+
+export default function RootPage() {
+  redirect(`/${defaultLocale}`);
 }

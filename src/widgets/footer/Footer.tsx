@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { navigationContent } from "@/lib/i18n/content";
+import type { Locale } from "@/lib/i18n/routing";
+
 import styles from "./footer.module.scss";
 
 const socialLinks = [
@@ -13,17 +16,28 @@ const socialLinks = [
   { href: "https://x.com", icon: "/twitter.svg", label: "X" },
 ] as const;
 
-export const Footer = () => {
+type FooterProps = {
+  locale: Locale;
+};
+
+export const Footer = ({ locale }: FooterProps) => {
+  const labels = navigationContent[locale];
+
   return (
     <footer className={styles.footer}>
       <div className={styles.content}>
-        <Link className={styles.logoLink} href="/" aria-label="Sporthub — главная страница">
+        <Link
+          className={styles.logoLink}
+          href={`/${locale}`}
+          aria-label={`${labels.home} — Sporthub`}
+        >
           <span>sport</span>
           <span>hub</span>
         </Link>
 
         <nav className={styles.navigation} aria-label="Навигация в подвале">
-          <Link href="/about">О проекте</Link>
+          <Link href={`/${locale}/articles`}>{labels.articles}</Link>
+          <Link href={`/${locale}/bookmarks`}>{labels.bookmarks}</Link>
           <Link href="mailto:info@sporthub.news">Обратная связь</Link>
         </nav>
 

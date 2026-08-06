@@ -1,16 +1,29 @@
 import Link from "next/link";
 
+import { navigationContent } from "@/lib/i18n/content";
+import type { Locale } from "@/lib/i18n/routing";
+
 import styles from "./nav.module.scss";
 
-const routes = [
-  { href: "/", label: "Главная" },
-  { href: "/articles", label: "Все статьи" },
-] as const;
+type NavProps = {
+  locale: Locale;
+};
 
-export const Nav = () => {
+export const Nav = ({ locale }: NavProps) => {
+  const labels = navigationContent[locale];
+  const routes = [
+    { href: `/${locale}`, label: labels.home },
+    { href: `/${locale}/articles`, label: labels.articles },
+    { href: `/${locale}/bookmarks`, label: labels.bookmarks },
+  ];
+
   return (
     <nav className={styles.nav} aria-label="Основная навигация">
-      <Link className={styles.logoLink} href="/" aria-label="Sporthub — главная страница">
+      <Link
+        className={styles.logoLink}
+        href={`/${locale}`}
+        aria-label={`${labels.home} — Sporthub`}
+      >
         <span className={styles.logoSport}>sport</span>
         <span className={styles.logoHub}>hub</span>
       </Link>

@@ -9,7 +9,10 @@ const robotoFlex = Roboto_Flex({
 });
 
 export const metadata: Metadata = {
-  title: "История и культура Беларуси",
+  title: {
+    default: "История и культура Беларуси",
+    template: "%s | История и культура Беларуси",
+  },
   description: "Информационная платформа об истории и культуре Беларуси.",
 };
 
