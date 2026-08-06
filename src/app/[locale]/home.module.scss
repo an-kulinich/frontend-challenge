@@ -1,0 +1,12 @@
+.page {
+  width: min(100% - 48px, 976px);
+  margin: 56px auto 96px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 32px, 976px);
+    margin-top: 32px;
+    margin-bottom: 64px;
+  }
+}
