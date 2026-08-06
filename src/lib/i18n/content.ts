@@ -6,43 +6,43 @@ export type PageCopy = {
   description: string;
 };
 
-const russianPageContent = {
+const belarusianPageContent = {
   home: {
-    eyebrow: "Главная",
-    title: "История и культура Беларуси",
-    description: "Здесь будет главная страница с поиском и избранными материалами.",
+    eyebrow: "Галоўная",
+    title: "Гісторыя і культура Беларусі",
+    description: "Тут будзе галоўная старонка з пошукам і выбранымі матэрыяламі.",
   },
   articles: {
     eyebrow: "Каталог",
-    title: "Все статьи",
-    description: "Здесь появятся статьи и фильтры по категориям и регионам.",
+    title: "Усе артыкулы",
+    description: "Тут з’явяцца артыкулы і фільтры па катэгорыях і рэгіёнах.",
   },
   article: {
-    eyebrow: "Статья",
-    title: "Страница статьи",
-    description: "Здесь будет загружаться материал по его идентификатору.",
+    eyebrow: "Артыкул",
+    title: "Старонка артыкула",
+    description: "Тут будзе загружацца матэрыял па яго ідэнтыфікатары.",
   },
   bookmarks: {
-    eyebrow: "Закладки",
-    title: "Сохранённые статьи",
-    description: "Здесь будет список статей, сохранённых в этом браузере.",
+    eyebrow: "Закладкі",
+    title: "Захаваныя артыкулы",
+    description: "Тут будзе спіс артыкулаў, захаваных у гэтым браўзеры.",
   },
 } as const satisfies Record<string, PageCopy>;
 
 export const pageContent = {
-  be: russianPageContent,
-  ru: russianPageContent,
-  en: russianPageContent,
+  be: belarusianPageContent,
+  ru: belarusianPageContent,
+  en: belarusianPageContent,
 } as const satisfies Record<Locale, Record<string, PageCopy>>;
 
-const russianNavigationContent = {
-  home: "Главная",
-  articles: "Все статьи",
-  bookmarks: "Закладки",
+const belarusianNavigationContent = {
+  home: "Галоўная",
+  articles: "Усе артыкулы",
+  bookmarks: "Закладкі",
 } as const;
 
 export const navigationContent = {
-  be: russianNavigationContent,
-  ru: russianNavigationContent,
-  en: russianNavigationContent,
-} as const satisfies Record<Locale, typeof russianNavigationContent>;
+  be: belarusianNavigationContent,
+  ru: belarusianNavigationContent,
+  en: belarusianNavigationContent,
+} as const satisfies Record<Locale, typeof belarusianNavigationContent>;

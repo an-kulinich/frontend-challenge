@@ -18,7 +18,7 @@ export const Nav = ({ locale }: NavProps) => {
   ];
 
   return (
-    <nav className={styles.nav} aria-label="Основная навигация">
+    <nav className={styles.nav} aria-label="Асноўная навігацыя">
       <Link
         className={styles.logoLink}
         href={`/${locale}`}

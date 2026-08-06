@@ -35,18 +35,18 @@ export const Footer = ({ locale }: FooterProps) => {
           <span>hub</span>
         </Link>
 
-        <nav className={styles.navigation} aria-label="Навигация в подвале">
+        <nav className={styles.navigation} aria-label="Навігацыя ў падвале">
           <Link href={`/${locale}/articles`}>{labels.articles}</Link>
           <Link href={`/${locale}/bookmarks`}>{labels.bookmarks}</Link>
-          <Link href="mailto:info@sporthub.news">Обратная связь</Link>
+          <Link href="mailto:info@sporthub.news">Зваротная сувязь</Link>
         </nav>
 
         <address className={styles.advertisement}>
-          <span>Реклама:</span>
+          <span>Рэклама:</span>
           <a href="mailto:ads@sporthub.news">ads@sporthub.news</a>
         </address>
 
-        <ul className={styles.socials} aria-label="Sporthub в социальных сетях">
+        <ul className={styles.socials} aria-label="Sporthub у сацыяльных сетках">
           {socialLinks.map((socialLink) => (
             <li key={socialLink.label}>
               <a
@@ -71,7 +71,7 @@ export const Footer = ({ locale }: FooterProps) => {
           rel="noreferrer"
         >
           <Image src="/pras-logo.svg" alt="PRAS" width={73} height={17} />
-          <span>Разработка сайта — компания PRAS</span>
+          <span>Распрацоўка сайта — кампанія PRAS</span>
         </a>
       </div>
     </footer>

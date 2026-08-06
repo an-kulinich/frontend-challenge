@@ -24,7 +24,7 @@ export function PagePlaceholder({
       <p className={styles.eyebrow}>{eyebrow}</p>
       <h1>{title}</h1>
       <p className={styles.description}>{description}</p>
-      {slug && <p className={styles.slug}>Идентификатор: {slug}</p>}
+      {slug && <p className={styles.slug}>Ідэнтыфікатар: {slug}</p>}
       <code className={styles.route}>{route}</code>
       {route !== `/${locale}` && (
         <Link className={styles.backLink} href={`/${locale}`}>
@@ -36,7 +36,7 @@ export function PagePlaceholder({
 }
 
 const navigationBackLabels: Record<Locale, string> = {
-  be: "На главную",
-  ru: "На главную",
-  en: "На главную",
+  be: "На галоўную",
+  ru: "На галоўную",
+  en: "На галоўную",
 };

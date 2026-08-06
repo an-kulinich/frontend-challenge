@@ -10,15 +10,15 @@ const robotoFlex = Roboto_Flex({
 
 export const metadata: Metadata = {
   title: {
-    default: "История и культура Беларуси",
-    template: "%s | История и культура Беларуси",
+    default: "Гісторыя і культура Беларусі",
+    template: "Гісторыя і культура Беларусі",
   },
-  description: "Информационная платформа об истории и культуре Беларуси.",
+  description: "Інфармацыйная платформа пра гісторыю і культуру Беларусі.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={robotoFlex.variable}>
+    <html lang="be" className={robotoFlex.variable}>
       <body>{children}</body>
     </html>
   );

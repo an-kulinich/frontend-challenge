@@ -17,16 +17,16 @@ export const Search = ({ locale }: SearchProps) => {
       method="get"
     >
       <label className={styles.label} htmlFor="site-search">
-        Поиск по статьям
+        Пошук па артыкулах
       </label>
-      <button className={styles.submit} type="submit" aria-label="Найти">
+      <button className={styles.submit} type="submit" aria-label="Знайсці">
         <Image src="/search.svg" alt="" width={16} height={16} aria-hidden />
       </button>
       <input
         id="site-search"
         name="query"
         type="search"
-        placeholder="Поиск"
+        placeholder="Пошук"
         autoComplete="off"
       />
     </form>
