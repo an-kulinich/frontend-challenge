@@ -18,30 +18,14 @@
   border-color: variants.$color-primary;
 }
 
-.submit {
+.icon {
   display: inline-flex;
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: 50%;
   color: variants.$color-white;
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 180ms ease, transform 180ms ease;
-}
-
-.submit:hover,
-.submit:focus-visible {
-  background: variants.$color-primary;
-  transform: scale(1.08);
-}
-
-.submit:focus-visible {
-  outline: 2px solid variants.$color-white;
-  outline-offset: 2px;
 }
 
 .search input {

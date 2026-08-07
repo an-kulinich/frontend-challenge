@@ -32,9 +32,9 @@ export function Search({ locale }: SearchProps) {
       <label className={styles.label} htmlFor={search.inputId}>
         Поиск по статьям
       </label>
-      <button className={styles.submit} type="submit" aria-label="Найти">
+      <span className={styles.icon} aria-hidden>
         <Image src="/search.svg" alt="" width={16} height={16} aria-hidden />
-      </button>
+      </span>
       <input
         id={search.inputId}
         name="query"

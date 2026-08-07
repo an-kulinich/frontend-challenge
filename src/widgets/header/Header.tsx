@@ -1,4 +1,3 @@
-import { Advertisement } from "@/shared/ui/advertisement/Advertisement";
 import { Nav } from "@/shared/ui/nav/Nav";
 import { Search } from "@/shared/ui/search/Search";
 import type { Locale } from "@/lib/locale/routing";
@@ -18,7 +17,6 @@ export const Header = ({ locale }: HeaderProps) => {
           <Search locale={locale} />
         </div>
       </div>
-      <Advertisement />
     </header>
   );
 };
