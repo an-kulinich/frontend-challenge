@@ -42,10 +42,10 @@ export function Card({
 
       <div className={styles.content}>
         <p className={styles.meta}>
-          {regionLabels[article.region]}
+          {regionLabels[article.region][locale]}
           <span aria-hidden> | </span>
           <span className={styles.category}>
-            #{categoryLabels[article.category]}
+            #{categoryLabels[article.category][locale]}
           </span>
         </p>
         <h2 className={styles.title} lang={locale}>
