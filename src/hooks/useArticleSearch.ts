@@ -74,6 +74,11 @@ export function useArticleSearch(locale: Locale) {
     setActiveIndex(-1);
   }, []);
 
+  const clearSearch = useCallback(() => {
+    setQuery("");
+    closeResults();
+  }, [closeResults]);
+
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     setQuery(event.target.value);
     setIsOpen(true);
@@ -85,11 +90,12 @@ export function useArticleSearch(locale: Locale) {
 
     const submittedQuery = query.trim().replace(/\s+/g, " ");
 
+    clearSearch();
+
     if (!submittedQuery) {
       return;
     }
 
-    closeResults();
     router.push(
       `/${locale}/articles?${new URLSearchParams({
         query: submittedQuery,
@@ -129,7 +135,7 @@ export function useArticleSearch(locale: Locale) {
 
     if (event.key === "Enter" && activeResultIndex >= 0) {
       event.preventDefault();
-      closeResults();
+      clearSearch();
       router.push(`/${locale}/article/${results[activeResultIndex].slug}`);
     }
   }
@@ -137,6 +143,7 @@ export function useArticleSearch(locale: Locale) {
   return {
     activeOptionId,
     activeResultIndex,
+    clearSearch,
     closeResults,
     handleChange,
     handleKeyDown,

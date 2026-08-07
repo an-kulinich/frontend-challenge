@@ -66,7 +66,7 @@ export function Search({ locale }: SearchProps) {
         status={search.resultsStatus}
         onActivate={search.setActiveIndex}
         onRetry={search.retry}
-        onSelect={search.closeResults}
+        onSelect={search.clearSearch}
       />
     </form>
   );
