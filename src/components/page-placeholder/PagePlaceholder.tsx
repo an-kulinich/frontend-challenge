@@ -1,13 +1,17 @@
 import Link from "next/link";
 
 import type { Locale } from "@/lib/i18n/routing";
-import type { PageCopy } from "@/lib/i18n/content";
 
 import styles from "./page-placeholder.module.scss";
 
-type PagePlaceholderProps = PageCopy & {
+type PagePlaceholderProps = {
   locale: Locale;
   route: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  backLabel: string;
+  identifier?: string;
   slug?: string;
 };
 
@@ -17,6 +21,8 @@ export function PagePlaceholder({
   eyebrow,
   title,
   description,
+  backLabel,
+  identifier,
   slug,
 }: PagePlaceholderProps) {
   return (
@@ -24,19 +30,13 @@ export function PagePlaceholder({
       <p className={styles.eyebrow}>{eyebrow}</p>
       <h1>{title}</h1>
       <p className={styles.description}>{description}</p>
-      {slug && <p className={styles.slug}>Ідэнтыфікатар: {slug}</p>}
+      {slug && identifier && <p className={styles.slug}>{identifier}</p>}
       <code className={styles.route}>{route}</code>
       {route !== `/${locale}` && (
         <Link className={styles.backLink} href={`/${locale}`}>
-          ← {navigationBackLabels[locale]}
+          ← {backLabel}
         </Link>
       )}
     </section>
   );
 }
-
-const navigationBackLabels: Record<Locale, string> = {
-  be: "На галоўную",
-  ru: "На галоўную",
-  en: "На галоўную",
-};

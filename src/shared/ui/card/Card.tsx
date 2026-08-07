@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 import type { Locale } from "@/lib/i18n/routing";
-import type { Article, ArticleCategory, ArticleRegion } from "@/types/article";
+import type { Article } from "@/types/article";
 
 import styles from "./card.module.scss";
 
@@ -12,27 +15,12 @@ type CardProps = {
   imageSrc?: string;
 };
 
-const categoryLabels: Record<ArticleCategory, Record<Locale, string>> = {
-  cities: { be: "Гарады", ru: "Города", en: "Cities" },
-  personalities: { be: "Асобы", ru: "Личности", en: "People" },
-  history: { be: "Гісторыя", ru: "История", en: "History" },
-  culture: { be: "Культура", ru: "Культура", en: "Culture" },
-};
-
-const regionLabels: Record<ArticleRegion, Record<Locale, string>> = {
-  minsk: { be: "Мінск", ru: "Минск", en: "Minsk" },
-  brest: { be: "Брэст", ru: "Брест", en: "Brest" },
-  grodno: { be: "Гродна", ru: "Гродно", en: "Grodno" },
-  vitebsk: { be: "Віцебск", ru: "Витебск", en: "Vitebsk" },
-  mogilev: { be: "Магілёў", ru: "Могилёв", en: "Mogilev" },
-  gomel: { be: "Гомель", ru: "Гомель", en: "Gomel" },
-};
-
 export function Card({
   article,
   locale,
   imageSrc = "/article-placeholder.png",
 }: CardProps) {
+  const { t } = useTranslation();
   const articleHref = `/${locale}/article/${article.slug}`;
 
   return (
@@ -54,10 +42,10 @@ export function Card({
 
       <div className={styles.content}>
         <p className={styles.meta}>
-          {regionLabels[article.region][locale]}
+          {t(`articles.regions.${article.region}`)}
           <span aria-hidden> | </span>
           <span className={styles.category}>
-            #{categoryLabels[article.category][locale]}
+            #{t(`articles.categories.${article.category}`)}
           </span>
         </p>
         <h2 className={styles.title}>

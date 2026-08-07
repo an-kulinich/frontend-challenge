@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 import type { Locale } from "@/lib/i18n/routing";
 import { Card } from "@/shared/ui/card/Card";
@@ -12,38 +13,14 @@ type ArticleCatalogProps = {
   locale: Locale;
 };
 
-const statusLabels: Record<
-  Locale,
-  { loading: string; error: string; retry: string; empty: string }
-> = {
-  be: {
-    loading: "Загружаем артыкулы…",
-    error: "Не ўдалося загрузіць артыкулы.",
-    retry: "Паспрабаваць яшчэ раз",
-    empty: "Артыкулы не знойдзены.",
-  },
-  ru: {
-    loading: "Загружаем статьи…",
-    error: "Не удалось загрузить статьи.",
-    retry: "Попробовать ещё раз",
-    empty: "Статьи не найдены.",
-  },
-  en: {
-    loading: "Loading articles…",
-    error: "Could not load the articles.",
-    retry: "Try again",
-    empty: "No articles found.",
-  },
-};
-
 export function ArticleCatalog({ locale }: ArticleCatalogProps) {
-  const labels = statusLabels[locale];
+  const { t } = useTranslation();
   const articles = useQuery(articlesQuery);
 
   if (articles.isPending) {
     return (
       <p className={styles.status} role="status">
-        {labels.loading}
+        {t("articles.loading")}
       </p>
     );
   }
@@ -51,16 +28,16 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
   if (articles.isError) {
     return (
       <div className={styles.status} role="alert">
-        <p>{labels.error}</p>
+        <p>{t("articles.error")}</p>
         <button type="button" onClick={() => articles.refetch()}>
-          {labels.retry}
+          {t("articles.retry")}
         </button>
       </div>
     );
   }
 
   if (articles.data.length === 0) {
-    return <p className={styles.status}>{labels.empty}</p>;
+    return <p className={styles.status}>{t("articles.empty")}</p>;
   }
 
   return (

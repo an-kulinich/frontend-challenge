@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 
 import { PagePlaceholder } from "@/components/page-placeholder/PagePlaceholder";
-import { pageContent } from "@/lib/i18n/content";
 import { assertLocale } from "@/lib/i18n/routing";
+import { getTranslation } from "@/lib/i18n/server";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/article/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   assertLocale(locale);
+  const t = await getTranslation(locale);
 
-  return { title: `${pageContent[locale].article.title}: ${slug}` };
+  return {
+    title: `${t("pages.article.title")}: ${slug}`,
+    description: t("pages.article.description"),
+  };
 }
 
 export default async function ArticlePage({
@@ -18,13 +22,18 @@ export default async function ArticlePage({
 }: PageProps<"/[locale]/article/[slug]">) {
   const { locale, slug } = await params;
   assertLocale(locale);
+  const t = await getTranslation(locale);
 
   return (
     <PagePlaceholder
       locale={locale}
       route={`/${locale}/article/${slug}`}
       slug={slug}
-      {...pageContent[locale].article}
+      eyebrow={t("pages.article.eyebrow")}
+      title={t("pages.article.title")}
+      description={t("pages.article.description")}
+      identifier={t("articles.identifier", { slug })}
+      backLabel={t("navigation.backHome")}
     />
   );
 }

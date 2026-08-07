@@ -18,7 +18,7 @@ export const Header = ({ locale }: HeaderProps) => {
           <Search locale={locale} />
         </div>
       </div>
-      <Advertisement />
+      <Advertisement locale={locale} />
     </header>
   );
 };
