@@ -1,8 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTransition } from "react";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 
 import type { Locale } from "@/lib/locale/routing";
 import { Card } from "@/shared/ui/card/Card";
@@ -10,8 +10,6 @@ import { Card } from "@/shared/ui/card/Card";
 import { articlesQueryOptions } from "../api/articles-query";
 import {
   filterArticles,
-  isArticleCategory,
-  isArticleRegion,
   type ArticleFilters as ArticleFiltersValue,
 } from "../model/filter-articles";
 import { ArticleFilters } from "./ArticleFilters";
@@ -22,56 +20,24 @@ type ArticleCatalogProps = {
 };
 
 export function ArticleCatalog({ locale }: ArticleCatalogProps) {
-  const articles = useQuery(articlesQueryOptions);
-  const pathname = usePathname();
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const [isNavigationPending, startTransition] = useTransition();
-  const category = searchParams.get("category");
-  const region = searchParams.get("region");
-  const filters: ArticleFiltersValue = {
-    category: isArticleCategory(category) ? category : null,
-    region: isArticleRegion(region) ? region : null,
+  const [filters, setFilters] = useState<ArticleFiltersValue>({
+    category: "",
+    region: "",
     query: searchParams.get("query") ?? "",
-  };
+  });
+  const articles = useQuery(articlesQueryOptions);
+  const filteredArticles = filterArticles(articles.data ?? [], filters, locale);
 
-  const filteredArticles =
-    articles.data === undefined
-      ? []
-      : filterArticles(articles.data, filters, locale);
-
-  const replaceSearchParams = (nextSearchParams: URLSearchParams) => {
-    const queryString = nextSearchParams.toString();
-
-    startTransition(() => {
-      router.replace(`${pathname}${queryString ? `?${queryString}` : ""}`, {
-        scroll: false,
-      });
-    });
-  };
-
-  const handleFilterChange = (
-    name: "category" | "region",
-    value: string,
-  ) => {
-    const nextSearchParams = new URLSearchParams(searchParams.toString());
-
-    if (value.trim()) {
-      nextSearchParams.set(name, value);
-    } else {
-      nextSearchParams.delete(name);
-    }
-
-    replaceSearchParams(nextSearchParams);
+  const handleFilterChange = (name: "category" | "region", value: string) => {
+    setFilters((currentFilters) => ({
+      ...currentFilters,
+      [name]: value,
+    }));
   };
 
   const handleReset = () => {
-    const nextSearchParams = new URLSearchParams(searchParams.toString());
-
-    nextSearchParams.delete("category");
-    nextSearchParams.delete("region");
-    nextSearchParams.delete("query");
-    replaceSearchParams(nextSearchParams);
+    setFilters({ category: "", region: "", query: "" });
   };
 
   if (articles.isPending) {
@@ -84,21 +50,10 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
 
   if (articles.isError) {
     return (
-      <div className={styles.status} role="alert">
-        <p>Не удалось загрузить статьи.</p>
-        <button
-          type="button"
-          disabled={articles.isFetching}
-          onClick={() => articles.refetch()}
-        >
-          {articles.isFetching ? "Повторяем загрузку…" : "Попробовать ещё раз"}
-        </button>
-      </div>
+      <p className={styles.status} role="alert">
+        Не удалось загрузить статьи.
+      </p>
     );
-  }
-
-  if (articles.data.length === 0) {
-    return <p className={styles.status}>Статьи не найдены.</p>;
   }
 
   return (
@@ -106,7 +61,6 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
       <ArticleFilters
         filters={filters}
         locale={locale}
-        isPending={isNavigationPending}
         onChange={handleFilterChange}
         onReset={handleReset}
       />
@@ -114,11 +68,7 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
       {filteredArticles.length === 0 ? (
         <div className={styles.empty} role="status">
           <p>По выбранным параметрам статьи не найдены.</p>
-          <button
-            type="button"
-            disabled={isNavigationPending}
-            onClick={handleReset}
-          >
+          <button type="button" onClick={handleReset}>
             Сбросить все фильтры
           </button>
         </div>
@@ -127,7 +77,7 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
           <p className={styles.summary} aria-live="polite">
             Найдено статей: {filteredArticles.length}
           </p>
-          <div className={styles.grid} aria-busy={isNavigationPending}>
+          <div className={styles.grid}>
             {filteredArticles.map((article) => (
               <Card key={article.id} article={article} locale={locale} />
             ))}

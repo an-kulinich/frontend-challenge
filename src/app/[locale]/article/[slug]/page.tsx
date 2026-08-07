@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ArticleNotFoundError } from "@/features/articles/api/get-articles";
 import { getStaticArticle } from "@/features/articles/api/get-static-article";
 import { ArticleDetails } from "@/features/articles/ui/ArticleDetails";
 import { assertLocale } from "@/lib/locale/routing";
@@ -11,27 +10,18 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   assertLocale(locale);
 
-  try {
-    const article = getStaticArticle(slug);
+  const article = getStaticArticle(slug);
 
+  if (!article) {
     return {
-      title: article.title[locale],
-      description: article.excerpt[locale],
-    };
-  } catch (error) {
-    if (error instanceof ArticleNotFoundError) {
-      return {
-        title: "Статья не найдена",
-        description: "Запрошенный материал отсутствует в каталоге.",
-        robots: { index: false, follow: false },
-      };
-    }
-
-    return {
-      title: "Ошибка загрузки статьи",
-      description: "Не удалось получить данные материала.",
+      title: "Статья не найдена",
     };
   }
+
+  return {
+    title: article.title[locale],
+    description: article.excerpt[locale],
+  };
 }
 
 export default async function ArticlePage({

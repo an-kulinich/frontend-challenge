@@ -35,16 +35,9 @@ export function BookmarksList({ locale }: BookmarksListProps) {
 
   if (articles.isError) {
     return (
-      <div className={styles.status} role="alert">
-        <p>Не удалось загрузить сохранённые статьи.</p>
-        <button
-          type="button"
-          disabled={articles.isFetching}
-          onClick={() => articles.refetch()}
-        >
-          {articles.isFetching ? "Повторяем загрузку…" : "Попробовать ещё раз"}
-        </button>
-      </div>
+      <p className={styles.status} role="alert">
+        Не удалось загрузить сохранённые статьи.
+      </p>
     );
   }
 
@@ -62,7 +55,7 @@ export function BookmarksList({ locale }: BookmarksListProps) {
       <p className={styles.summary} aria-live="polite">
         Сохранено статей: {bookmarkedArticles.length}
       </p>
-      <div className={styles.grid} aria-busy={articles.isFetching}>
+      <div className={styles.grid}>
         {bookmarkedArticles.map((article) => (
           <Card key={article.id} article={article} locale={locale} />
         ))}

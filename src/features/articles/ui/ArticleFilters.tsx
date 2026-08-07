@@ -15,7 +15,6 @@ type FilterName = "category" | "region";
 type ArticleFiltersProps = {
   filters: ArticleFiltersValue;
   locale: Locale;
-  isPending: boolean;
   onChange: (name: FilterName, value: string) => void;
   onReset: () => void;
 };
@@ -23,7 +22,6 @@ type ArticleFiltersProps = {
 export function ArticleFilters({
   filters,
   locale,
-  isPending,
   onChange,
   onReset,
 }: ArticleFiltersProps) {
@@ -36,7 +34,6 @@ export function ArticleFilters({
   return (
     <form
       className={styles.filters}
-      aria-busy={isPending}
       aria-label="Фильтры каталога"
       onSubmit={(event) => event.preventDefault()}
     >
@@ -44,8 +41,7 @@ export function ArticleFilters({
         <span>Категория</span>
         <select
           name="category"
-          disabled={isPending}
-          value={filters.category ?? ""}
+          value={filters.category}
           onChange={handleChange}
         >
           <option value="">Все категории</option>
@@ -61,8 +57,7 @@ export function ArticleFilters({
         <span>Регион</span>
         <select
           name="region"
-          disabled={isPending}
-          value={filters.region ?? ""}
+          value={filters.region}
           onChange={handleChange}
         >
           <option value="">Вся Беларусь</option>
@@ -78,7 +73,6 @@ export function ArticleFilters({
         className={styles.reset}
         type="button"
         onClick={onReset}
-        disabled={isPending}
       >
         Сбросить фильтры
       </button>

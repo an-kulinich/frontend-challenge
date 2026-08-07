@@ -8,65 +8,13 @@ import type { Locale } from "@/lib/locale/routing";
 import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton";
 
 import { articleQueryOptions } from "../api/articles-query";
-import {
-  ArticleNotFoundError,
-  ArticlesFormatError,
-  ArticlesRequestError,
-  ArticleSlugError,
-} from "../api/get-articles";
 import { categoryLabels, regionLabels } from "../model/article-labels";
 import styles from "./article-details.module.scss";
 
 type ArticleDetailsProps = {
   locale: Locale;
-  slug?: string;
+  slug: string;
 };
-
-type ArticleErrorContent = {
-  title: string;
-  description: string;
-  canRetry: boolean;
-};
-
-function getArticleErrorContent(error: Error): ArticleErrorContent {
-  if (error instanceof ArticleSlugError) {
-    return {
-      title: "Не указан адрес статьи",
-      description: "В адресе страницы отсутствует обязательный slug статьи.",
-      canRetry: false,
-    };
-  }
-
-  if (error instanceof ArticleNotFoundError) {
-    return {
-      title: "Статья не найдена",
-      description: `Материал со slug «${error.slug}» отсутствует в каталоге.`,
-      canRetry: false,
-    };
-  }
-
-  if (error instanceof ArticlesRequestError) {
-    return {
-      title: "Не удалось загрузить статью",
-      description: `Сервер вернул ошибку HTTP ${error.status}.`,
-      canRetry: true,
-    };
-  }
-
-  if (error instanceof ArticlesFormatError) {
-    return {
-      title: "Не удалось прочитать статью",
-      description: "Файл с материалами имеет неверный формат.",
-      canRetry: true,
-    };
-  }
-
-  return {
-    title: "Не удалось загрузить статью",
-    description: "Произошла непредвиденная ошибка. Попробуйте ещё раз.",
-    canRetry: true,
-  };
-}
 
 export function ArticleDetails({ locale, slug }: ArticleDetailsProps) {
   const articleQuery = useQuery(articleQueryOptions(slug));
@@ -90,26 +38,13 @@ export function ArticleDetails({ locale, slug }: ArticleDetailsProps) {
   }
 
   if (articleQuery.isError) {
-    const errorContent = getArticleErrorContent(articleQuery.error);
-
     return (
       <section className={styles.container}>
         <div className={styles.error} role="alert">
           <p className={styles.eyebrow}>Ошибка</p>
-          <h1>{errorContent.title}</h1>
-          <p>{errorContent.description}</p>
+          <h1>Не удалось загрузить статью</h1>
+          <p>Попробуйте открыть страницу ещё раз.</p>
           <div className={styles.errorActions}>
-            {errorContent.canRetry && (
-              <button
-                type="button"
-                disabled={articleQuery.isFetching}
-                onClick={() => articleQuery.refetch()}
-              >
-                {articleQuery.isFetching
-                  ? "Повторяем загрузку…"
-                  : "Попробовать ещё раз"}
-              </button>
-            )}
             <Link href={catalogHref}>Перейти ко всем статьям</Link>
           </div>
         </div>

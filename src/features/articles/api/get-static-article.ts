@@ -1,13 +1,10 @@
 import "server-only";
 
-import { cache } from "react";
-
 import articlesData from "../../../../public/mock-articles.json";
+import type { Article } from "@/types/article";
 
-import { getArticle, parseArticles } from "./get-articles";
+const articles = articlesData as Article[];
 
-const getStaticArticles = cache(() => parseArticles(articlesData));
-
-export const getStaticArticle = cache((slug: string | undefined) =>
-  getArticle(getStaticArticles(), slug),
-);
+export function getStaticArticle(slug: string) {
+  return articles.find((article) => article.slug === slug);
+}

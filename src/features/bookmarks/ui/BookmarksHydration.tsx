@@ -6,16 +6,12 @@ import { useBookmarksStore } from "@/stores/bookmarks-store";
 
 export function BookmarksHydration() {
   useEffect(() => {
-    if (useBookmarksStore.persist.hasHydrated()) {
+    const hydrate = async () => {
+      await useBookmarksStore.persist.rehydrate();
       useBookmarksStore.getState().setHasHydrated(true);
-      return;
-    }
+    };
 
-    const hydration = useBookmarksStore.persist.rehydrate();
-
-    Promise.resolve(hydration).finally(() => {
-      useBookmarksStore.getState().setHasHydrated(true);
-    });
+    void hydrate();
   }, []);
 
   return null;

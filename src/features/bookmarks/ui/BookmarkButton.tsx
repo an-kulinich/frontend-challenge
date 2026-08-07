@@ -17,7 +17,7 @@ export function BookmarkButton({
 }: BookmarkButtonProps) {
   const hasHydrated = useBookmarksStore((state) => state.hasHydrated);
   const isBookmarked = useBookmarksStore((state) =>
-    state.isBookmarked(articleId),
+    state.bookmarkedArticleIds.includes(articleId),
   );
   const toggle = useBookmarksStore((state) => state.toggle);
   const actionLabel = isBookmarked
