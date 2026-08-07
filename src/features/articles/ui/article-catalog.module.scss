@@ -12,6 +12,37 @@
   font-size: 18px;
 }
 
+.summary {
+  margin-bottom: 24px;
+  color: variants.$color-gray;
+  font-size: 16px;
+}
+
+.empty {
+  padding: 48px 32px;
+  border: 1px solid rgb(130 130 130 / 35%);
+  border-radius: 4px;
+  color: variants.$color-dark;
+  text-align: center;
+  font-size: 18px;
+}
+
+.empty button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  cursor: pointer;
+  font: inherit;
+}
+
+.empty button:focus-visible {
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 3px;
+}
+
 .status button {
   margin-top: 16px;
   padding: 10px 16px;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { ArticleCatalog } from "@/features/articles/ui/ArticleCatalog";
 import { assertLocale } from "@/lib/locale/routing";
@@ -25,7 +26,15 @@ export default async function ArticlesPage({ params }: PageProps<"/[locale]/arti
     <section className={styles.page}>
       <p className={styles.eyebrow}>Каталог</p>
       <h1 className={styles.title}>Все статьи</h1>
-      <ArticleCatalog locale={locale} />
+      <Suspense
+        fallback={
+          <p className={styles.loading} role="status">
+            Загружаем каталог…
+          </p>
+        }
+      >
+        <ArticleCatalog locale={locale} />
+      </Suspense>
     </section>
   );
 }
