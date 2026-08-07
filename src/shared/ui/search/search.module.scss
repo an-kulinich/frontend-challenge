@@ -1,5 +1,7 @@
 @use "../../../_styles/variants" as variants;
 
+$result-row-height: 51px;
+
 .search {
   position: relative;
   display: flex;
@@ -62,8 +64,9 @@
 }
 
 .list {
-  max-height: 320px;
+  max-height: $result-row-height * 3;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   list-style: none;
 }
 
@@ -72,12 +75,17 @@
 }
 
 .list a {
-  display: block;
-  padding: 15px 22px;
+  display: flex;
+  height: $result-row-height;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 22px;
   color: variants.$color-dark;
   font-size: 15px;
   line-height: 1.35;
+  text-overflow: ellipsis;
   transition: color 160ms ease, background-color 160ms ease;
+  white-space: nowrap;
 }
 
 .list a:hover,
