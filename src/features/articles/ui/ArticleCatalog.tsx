@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { Locale } from "@/lib/i18n/routing";
 import { Card } from "@/shared/ui/card/Card";
 
-import { articlesQuery } from "../api/articles-query";
+import { articlesQueryOptions } from "../api/articles-query";
 import styles from "./article-catalog.module.scss";
 
 type ArticleCatalogProps = {
@@ -15,7 +15,7 @@ type ArticleCatalogProps = {
 
 export function ArticleCatalog({ locale }: ArticleCatalogProps) {
   const { t } = useTranslation();
-  const articles = useQuery(articlesQuery);
+  const articles = useQuery(articlesQueryOptions);
 
   if (articles.isPending) {
     return (
