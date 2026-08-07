@@ -1,14 +1,13 @@
 @use "../../_styles/variants" as variants;
 
 .footer {
-  min-width: 1320px;
   color: variants.$color-white;
   background-color: variants.$color-primary;
 }
 
 .content {
   position: relative;
-  width: 1320px;
+  width: min(100% - 48px, variants.$content-max-width);
   height: 260px;
   margin: 0 auto;
   padding-top: 34px;
@@ -31,8 +30,8 @@
 .navigation {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-left: 330px;
-  width: 660px;
+  width: 50%;
+  margin-left: 25%;
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -47,7 +46,7 @@
 .advertisement {
   position: absolute;
   top: 36px;
-  left: 990px;
+  right: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -132,35 +131,16 @@
   box-shadow: 0 5px 14px rgb(0 0 0 / 18%);
 }
 
-@media (max-width: 1399px) {
-  .footer {
-    min-width: 0;
-  }
-
-  .content {
-    width: min(100%, 1320px);
-    padding-right: 40px;
-    padding-left: 40px;
-  }
-
-  .logoLink,
-  .copyright {
-    left: 40px;
-  }
-
+@media (max-width: 1023px) {
   .navigation {
-    margin-right: 290px;
-    margin-left: 260px;
+    margin-right: 190px;
+    margin-left: 190px;
     width: auto;
   }
 
   .advertisement {
-    right: 40px;
+    right: 0;
     left: auto;
-  }
-
-  .developer {
-    right: 40px;
   }
 }
 
@@ -169,8 +149,9 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 30px;
+    width: min(100% - 32px, variants.$content-max-width);
     height: auto;
-    padding: 38px 24px 34px;
+    padding: 38px 0 34px;
   }
 
   .logoLink,

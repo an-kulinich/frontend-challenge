@@ -2,7 +2,6 @@
 
 .header {
   position: relative;
-  min-width: 1320px;
   height: 516px;
   overflow: hidden;
   color: variants.$color-white;
@@ -14,9 +13,15 @@
 .content {
   position: relative;
   z-index: 1;
-  width: 1320px;
+  width: min(100% - 48px, variants.$content-max-width);
   height: 516px;
   margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .content {
+    width: min(100% - 32px, variants.$content-max-width);
+  }
 }
 
 .searchWrapper {

@@ -1,7 +1,7 @@
 @use "../../../_styles/variants" as variants;
 
 .page {
-  width: min(100% - 40px, 1120px);
+  width: min(100% - 48px, variants.$content-max-width);
   margin: 0 auto;
   padding: 80px 0 96px;
 }
@@ -30,7 +30,7 @@
 
 @media (max-width: 600px) {
   .page {
-    width: min(100% - 32px, 1120px);
+    width: min(100% - 32px, variants.$content-max-width);
     padding: 56px 0 72px;
   }
 }
