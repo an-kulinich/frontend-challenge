@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 
 import { PagePlaceholder } from "@/components/page-placeholder/PagePlaceholder";
-import { assertLocale } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import { assertLocale } from "@/lib/locale/routing";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/article/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   assertLocale(locale);
-  const t = await getTranslation(locale);
 
   return {
-    title: `${t("pages.article.title")}: ${slug}`,
-    description: t("pages.article.description"),
+    title: `Страница статьи: ${slug}`,
+    description: "Материал об истории и культуре Беларуси.",
   };
 }
 
@@ -22,18 +20,17 @@ export default async function ArticlePage({
 }: PageProps<"/[locale]/article/[slug]">) {
   const { locale, slug } = await params;
   assertLocale(locale);
-  const t = await getTranslation(locale);
 
   return (
     <PagePlaceholder
       locale={locale}
       route={`/${locale}/article/${slug}`}
       slug={slug}
-      eyebrow={t("pages.article.eyebrow")}
-      title={t("pages.article.title")}
-      description={t("pages.article.description")}
-      identifier={t("articles.identifier", { slug })}
-      backLabel={t("navigation.backHome")}
+      eyebrow="Статья"
+      title="Страница статьи"
+      description="Материал об истории и культуре Беларуси."
+      identifier={`Идентификатор: ${slug}`}
+      backLabel="На главную"
     />
   );
 }

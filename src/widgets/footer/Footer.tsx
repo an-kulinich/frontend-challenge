@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Locale } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./footer.module.scss";
 
@@ -20,33 +19,31 @@ type FooterProps = {
   locale: Locale;
 };
 
-export const Footer = async ({ locale }: FooterProps) => {
-  const t = await getTranslation(locale);
-
+export const Footer = ({ locale }: FooterProps) => {
   return (
     <footer className={styles.footer}>
       <div className={styles.content}>
         <Link
           className={styles.logoLink}
           href={`/${locale}`}
-          aria-label={`${t("navigation.home")} — Sporthub`}
+          aria-label="Главная — Sporthub"
         >
           <span>sport</span>
           <span>hub</span>
         </Link>
 
-        <nav className={styles.navigation} aria-label={t("navigation.footerLabel")}>
-          <Link href={`/${locale}/articles`}>{t("navigation.articles")}</Link>
-          <Link href={`/${locale}/bookmarks`}>{t("navigation.bookmarks")}</Link>
-          <Link href="mailto:info@sporthub.news">{t("footer.feedback")}</Link>
+        <nav className={styles.navigation} aria-label="Навигация в подвале">
+          <Link href={`/${locale}/articles`}>Все статьи</Link>
+          <Link href={`/${locale}/bookmarks`}>Закладки</Link>
+          <Link href="mailto:info@sporthub.news">Обратная связь</Link>
         </nav>
 
         <address className={styles.advertisement}>
-          <span>{t("advertisement.contactLabel")}</span>
+          <span>Реклама:</span>
           <a href="mailto:ads@sporthub.news">ads@sporthub.news</a>
         </address>
 
-        <ul className={styles.socials} aria-label={t("footer.socialsLabel")}>
+        <ul className={styles.socials} aria-label="Sporthub в социальных сетях">
           {socialLinks.map((socialLink) => (
             <li key={socialLink.label}>
               <a
@@ -62,7 +59,7 @@ export const Footer = async ({ locale }: FooterProps) => {
           ))}
         </ul>
 
-        <small className={styles.copyright}>{t("footer.copyright")}</small>
+        <small className={styles.copyright}>© 2022 «Спортхаб»</small>
 
         <a
           className={styles.developer}
@@ -71,7 +68,7 @@ export const Footer = async ({ locale }: FooterProps) => {
           rel="noreferrer"
         >
           <Image src="/pras-logo.svg" alt="PRAS" width={73} height={17} />
-          <span>{t("footer.developer")}</span>
+          <span>Разработка сайта — компания PRAS</span>
         </a>
       </div>
     </footer>

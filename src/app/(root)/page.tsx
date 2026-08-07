@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { defaultLocale } from "@/lib/i18n/routing";
+import { defaultLocale } from "@/lib/locale/routing";
 
 export default function RootPage() {
   redirect(`/${defaultLocale}`);

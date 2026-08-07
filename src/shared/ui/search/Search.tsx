@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import type { Locale } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./search.module.scss";
 
@@ -9,9 +8,7 @@ type SearchProps = {
   locale: Locale;
 };
 
-export const Search = async ({ locale }: SearchProps) => {
-  const t = await getTranslation(locale);
-
+export const Search = ({ locale }: SearchProps) => {
   return (
     <form
       className={styles.search}
@@ -20,12 +17,12 @@ export const Search = async ({ locale }: SearchProps) => {
       method="get"
     >
       <label className={styles.label} htmlFor="site-search">
-        {t("search.label")}
+        Поиск по статьям
       </label>
       <button
         className={styles.submit}
         type="submit"
-        aria-label={t("search.submit")}
+        aria-label="Найти"
       >
         <Image src="/search.svg" alt="" width={16} height={16} aria-hidden />
       </button>
@@ -33,7 +30,7 @@ export const Search = async ({ locale }: SearchProps) => {
         id="site-search"
         name="query"
         type="search"
-        placeholder={t("search.placeholder")}
+        placeholder="Поиск"
         autoComplete="off"
       />
     </form>

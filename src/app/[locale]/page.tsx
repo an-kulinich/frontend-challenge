@@ -1,6 +1,6 @@
 import articlesData from "../../../public/mock-articles.json";
 
-import { assertLocale } from "@/lib/i18n/routing";
+import { assertLocale } from "@/lib/locale/routing";
 import { Card } from "@/shared/ui/card/Card";
 import type { Article } from "@/types/article";
 

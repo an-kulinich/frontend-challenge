@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { Roboto_Flex } from "next/font/google";
 
 import { Providers } from "@/app/providers";
-import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { Footer } from "@/widgets/footer/Footer";
 import { Header } from "@/widgets/header/Header";
-import { assertLocale, locales } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import { assertLocale, locales } from "@/lib/locale/routing";
 
 import "../globals.css";
 
@@ -24,14 +22,13 @@ export async function generateMetadata({
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   assertLocale(locale);
-  const t = await getTranslation(locale);
 
   return {
     title: {
-      default: t("metadata.siteTitle"),
-      template: `%s — ${t("metadata.siteTitle")}`,
+      default: "История и культура Беларуси",
+      template: "%s — История и культура Беларуси",
     },
-    description: t("metadata.siteDescription"),
+    description: "Информационная платформа об истории и культуре Беларуси.",
   };
 }
 
@@ -43,14 +40,12 @@ export default async function LocaleLayout({
   assertLocale(locale);
 
   return (
-    <html lang={locale} className={robotoFlex.variable}>
+    <html lang="ru" className={robotoFlex.variable}>
       <body>
         <Providers>
-          <I18nProvider locale={locale}>
-            <Header locale={locale} />
-            <main>{children}</main>
-            <Footer locale={locale} />
-          </I18nProvider>
+          <Header locale={locale} />
+          <main>{children}</main>
+          <Footer locale={locale} />
         </Providers>
       </body>
     </html>

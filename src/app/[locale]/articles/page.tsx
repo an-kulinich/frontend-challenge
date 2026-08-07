@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import { ArticleCatalog } from "@/features/articles/ui/ArticleCatalog";
-import { assertLocale } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import { assertLocale } from "@/lib/locale/routing";
 
 import styles from "./articles.module.scss";
 
@@ -11,23 +10,21 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/articles">): Promise<Metadata> {
   const { locale } = await params;
   assertLocale(locale);
-  const t = await getTranslation(locale);
 
   return {
-    title: t("pages.articles.title"),
-    description: t("pages.articles.description"),
+    title: "Все статьи",
+    description: "Каталог материалов об истории и культуре Беларуси.",
   };
 }
 
 export default async function ArticlesPage({ params }: PageProps<"/[locale]/articles">) {
   const { locale } = await params;
   assertLocale(locale);
-  const t = await getTranslation(locale);
 
   return (
     <section className={styles.page}>
-      <p className={styles.eyebrow}>{t("pages.articles.eyebrow")}</p>
-      <h1 className={styles.title}>{t("pages.articles.title")}</h1>
+      <p className={styles.eyebrow}>Каталог</p>
+      <h1 className={styles.title}>Все статьи</h1>
       <ArticleCatalog locale={locale} />
     </section>
   );

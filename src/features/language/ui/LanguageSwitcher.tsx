@@ -1,10 +1,9 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslation } from "react-i18next";
 import type { ChangeEvent } from "react";
 
-import { locales, type Locale } from "@/lib/i18n/routing";
+import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./language-switcher.module.scss";
 
@@ -13,7 +12,6 @@ type LanguageSwitcherProps = {
 };
 
 export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
-  const { t } = useTranslation();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -33,13 +31,11 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
 
   return (
     <label className={styles.switcher}>
-      <span>{t("language.label")}</span>
+      <span>Язык материалов</span>
       <select value={locale} onChange={handleChange}>
-        {locales.map((availableLocale) => (
-          <option key={availableLocale} value={availableLocale}>
-            {t(`language.${availableLocale}`)}
-          </option>
-        ))}
+        <option value="be">Белорусский</option>
+        <option value="ru">Русский</option>
+        <option value="en">Английский</option>
       </select>
     </label>
   );

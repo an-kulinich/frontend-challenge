@@ -1,10 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
 
-import type { Locale } from "@/lib/i18n/routing";
+import {
+  categoryLabels,
+  regionLabels,
+} from "@/features/articles/model/article-labels";
+import type { Locale } from "@/lib/locale/routing";
 import type { Article } from "@/types/article";
 
 import styles from "./card.module.scss";
@@ -20,7 +21,6 @@ export function Card({
   locale,
   imageSrc = "/article-placeholder.png",
 }: CardProps) {
-  const { t } = useTranslation();
   const articleHref = `/${locale}/article/${article.slug}`;
 
   return (
@@ -42,16 +42,18 @@ export function Card({
 
       <div className={styles.content}>
         <p className={styles.meta}>
-          {t(`articles.regions.${article.region}`)}
+          {regionLabels[article.region]}
           <span aria-hidden> | </span>
           <span className={styles.category}>
-            #{t(`articles.categories.${article.category}`)}
+            #{categoryLabels[article.category]}
           </span>
         </p>
-        <h2 className={styles.title}>
+        <h2 className={styles.title} lang={locale}>
           <Link href={articleHref}>{article.title[locale]}</Link>
         </h2>
-        <p className={styles.excerpt}>{article.excerpt[locale]}</p>
+        <p className={styles.excerpt} lang={locale}>
+          {article.excerpt[locale]}
+        </p>
       </div>
     </article>
   );

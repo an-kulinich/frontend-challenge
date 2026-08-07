@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { LanguageSwitcher } from "@/features/language/ui/LanguageSwitcher";
-import type { Locale } from "@/lib/i18n/routing";
-import { getTranslation } from "@/lib/i18n/server";
+import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./nav.module.scss";
 
@@ -11,20 +10,19 @@ type NavProps = {
   locale: Locale;
 };
 
-export const Nav = async ({ locale }: NavProps) => {
-  const t = await getTranslation(locale);
+export const Nav = ({ locale }: NavProps) => {
   const routes = [
-    { href: `/${locale}`, label: t("navigation.home") },
-    { href: `/${locale}/articles`, label: t("navigation.articles") },
-    { href: `/${locale}/bookmarks`, label: t("navigation.bookmarks") },
+    { href: `/${locale}`, label: "Главная" },
+    { href: `/${locale}/articles`, label: "Все статьи" },
+    { href: `/${locale}/bookmarks`, label: "Закладки" },
   ];
 
   return (
-    <nav className={styles.nav} aria-label={t("navigation.label")}>
+    <nav className={styles.nav} aria-label="Основная навигация">
       <Link
         className={styles.logoLink}
         href={`/${locale}`}
-        aria-label={`${t("navigation.home")} — Sporthub`}
+        aria-label="Главная — Sporthub"
       >
         <span className={styles.logoSport}>sport</span>
         <span className={styles.logoHub}>hub</span>

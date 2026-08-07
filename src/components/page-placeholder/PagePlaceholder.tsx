@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { Locale } from "@/lib/i18n/routing";
+import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./page-placeholder.module.scss";
 

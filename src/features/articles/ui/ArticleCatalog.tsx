@@ -1,9 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 
-import type { Locale } from "@/lib/i18n/routing";
+import type { Locale } from "@/lib/locale/routing";
 import { Card } from "@/shared/ui/card/Card";
 
 import { articlesQueryOptions } from "../api/articles-query";
@@ -14,13 +13,12 @@ type ArticleCatalogProps = {
 };
 
 export function ArticleCatalog({ locale }: ArticleCatalogProps) {
-  const { t } = useTranslation();
   const articles = useQuery(articlesQueryOptions);
 
   if (articles.isPending) {
     return (
       <p className={styles.status} role="status">
-        {t("articles.loading")}
+        Загружаем статьи…
       </p>
     );
   }
@@ -28,16 +26,16 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
   if (articles.isError) {
     return (
       <div className={styles.status} role="alert">
-        <p>{t("articles.error")}</p>
+        <p>Не удалось загрузить статьи.</p>
         <button type="button" onClick={() => articles.refetch()}>
-          {t("articles.retry")}
+          Попробовать ещё раз
         </button>
       </div>
     );
   }
 
   if (articles.data.length === 0) {
-    return <p className={styles.status}>{t("articles.empty")}</p>;
+    return <p className={styles.status}>Статьи не найдены.</p>;
   }
 
   return (

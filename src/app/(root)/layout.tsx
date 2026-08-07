@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto_Flex } from "next/font/google";
 
-import { defaultLocale } from "@/lib/i18n/routing";
-import { resources } from "@/lib/i18n/resources";
-
 import { Providers } from "../providers";
 import "../globals.css";
 
@@ -12,16 +9,14 @@ const robotoFlex = Roboto_Flex({
   subsets: ["cyrillic", "latin"],
 });
 
-const metadataCopy = resources[defaultLocale].translation.metadata;
-
 export const metadata: Metadata = {
-  title: metadataCopy.siteTitle,
-  description: metadataCopy.siteDescription,
+  title: "История и культура Беларуси",
+  description: "Информационная платформа об истории и культуре Беларуси.",
 };
 
 export default function RootRedirectLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="be" className={robotoFlex.variable}>
+    <html lang="ru" className={robotoFlex.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>
