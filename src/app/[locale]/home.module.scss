@@ -50,6 +50,10 @@
   background-color: variants.$color-primary;
 }
 
+.catalogLink:active {
+  transform: translateY(1px);
+}
+
 .catalogLink:focus-visible {
   outline: 3px solid variants.$color-primary;
   outline-offset: 4px;

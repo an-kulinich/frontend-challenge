@@ -10,6 +10,7 @@ type SearchResultsProps = {
   activeIndex: number;
   articles: Article[];
   isVisible: boolean;
+  isRetrying: boolean;
   listboxId: string;
   locale: Locale;
   onActivate: (index: number) => void;
@@ -22,6 +23,7 @@ export function SearchResults({
   activeIndex,
   articles,
   isVisible,
+  isRetrying,
   listboxId,
   locale,
   onActivate,
@@ -44,8 +46,8 @@ export function SearchResults({
       {status === "error" && (
         <div className={styles.status} role="alert">
           <p>Не удалось загрузить статьи.</p>
-          <button type="button" onClick={onRetry}>
-            Попробовать ещё раз
+          <button type="button" disabled={isRetrying} onClick={onRetry}>
+            {isRetrying ? "Повторяем загрузку…" : "Попробовать ещё раз"}
           </button>
         </div>
       )}

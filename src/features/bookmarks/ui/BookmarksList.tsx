@@ -37,8 +37,12 @@ export function BookmarksList({ locale }: BookmarksListProps) {
     return (
       <div className={styles.status} role="alert">
         <p>Не удалось загрузить сохранённые статьи.</p>
-        <button type="button" onClick={() => articles.refetch()}>
-          Попробовать ещё раз
+        <button
+          type="button"
+          disabled={articles.isFetching}
+          onClick={() => articles.refetch()}
+        >
+          {articles.isFetching ? "Повторяем загрузку…" : "Попробовать ещё раз"}
         </button>
       </div>
     );
@@ -46,7 +50,7 @@ export function BookmarksList({ locale }: BookmarksListProps) {
 
   if (bookmarkedArticles.length === 0) {
     return (
-      <div className={styles.empty}>
+      <div className={styles.empty} role="status">
         <p>В закладках пока нет статей.</p>
         <Link href={`/${locale}/articles`}>Перейти ко всем статьям</Link>
       </div>
@@ -58,7 +62,7 @@ export function BookmarksList({ locale }: BookmarksListProps) {
       <p className={styles.summary} aria-live="polite">
         Сохранено статей: {bookmarkedArticles.length}
       </p>
-      <div className={styles.grid}>
+      <div className={styles.grid} aria-busy={articles.isFetching}>
         {bookmarkedArticles.map((article) => (
           <Card key={article.id} article={article} locale={locale} />
         ))}

@@ -86,8 +86,12 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
     return (
       <div className={styles.status} role="alert">
         <p>Не удалось загрузить статьи.</p>
-        <button type="button" onClick={() => articles.refetch()}>
-          Попробовать ещё раз
+        <button
+          type="button"
+          disabled={articles.isFetching}
+          onClick={() => articles.refetch()}
+        >
+          {articles.isFetching ? "Повторяем загрузку…" : "Попробовать ещё раз"}
         </button>
       </div>
     );
@@ -110,7 +114,11 @@ export function ArticleCatalog({ locale }: ArticleCatalogProps) {
       {filteredArticles.length === 0 ? (
         <div className={styles.empty} role="status">
           <p>По выбранным параметрам статьи не найдены.</p>
-          <button type="button" onClick={handleReset}>
+          <button
+            type="button"
+            disabled={isNavigationPending}
+            onClick={handleReset}
+          >
             Сбросить все фильтры
           </button>
         </div>

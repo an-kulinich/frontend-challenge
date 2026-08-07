@@ -10,7 +10,7 @@
 
 .backLink {
   display: inline-block;
-  color: variants.$color-gray;
+  color: variants.$color-dark;
   font-size: 17px;
   transition: color 160ms ease;
 }
@@ -76,6 +76,23 @@
   background: variants.$color-primary;
   font: inherit;
   font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.error button:hover:not(:disabled) {
+  background: variants.$color-dark-secondary;
+}
+
+.error button:active:not(:disabled),
+.error a:active,
+.backLink:active {
+  opacity: 0.72;
+}
+
+.error button:disabled {
+  cursor: wait;
+  opacity: 0.55;
 }
 
 .media {
@@ -98,10 +115,11 @@
   border-top: 1px solid rgb(130 130 130 / 35%);
   font-size: clamp(20px, 2.4vw, 25px);
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .loading {
-  color: variants.$color-gray;
+  color: variants.$color-dark;
   font-size: 18px;
 }
 
@@ -224,7 +242,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .error button,
   .skeleton span {
     animation: none;
+    transition: none;
   }
 }

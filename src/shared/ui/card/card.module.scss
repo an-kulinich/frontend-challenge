@@ -36,7 +36,7 @@
 }
 
 .meta {
-  color: variants.$color-gray;
+  color: variants.$color-dark;
   font-size: 18px;
   line-height: 1.4;
 }
@@ -78,6 +78,11 @@
   line-height: 1.38;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.title a:active {
+  opacity: 0.72;
 }
 
 @media (max-width: 640px) {
@@ -104,5 +109,11 @@
   .excerpt {
     margin-top: 10px;
     font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title a {
+    transition: none;
   }
 }

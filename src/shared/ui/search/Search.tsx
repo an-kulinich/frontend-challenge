@@ -60,6 +60,7 @@ export function Search({ locale }: SearchProps) {
         activeIndex={search.activeResultIndex}
         articles={search.results}
         isVisible={search.isPanelVisible}
+        isRetrying={search.isRetrying}
         listboxId={search.listboxId}
         locale={locale}
         status={search.resultsStatus}

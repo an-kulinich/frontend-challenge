@@ -23,6 +23,23 @@
   background: variants.$color-primary;
   cursor: pointer;
   font: inherit;
+  font-weight: 650;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.status button:hover:not(:disabled),
+.empty a:hover {
+  background: variants.$color-dark-secondary;
+}
+
+.status button:active:not(:disabled),
+.empty a:active {
+  opacity: 0.78;
+}
+
+.status button:disabled {
+  cursor: wait;
+  opacity: 0.55;
 }
 
 .status button:focus-visible,
@@ -33,8 +50,15 @@
 
 .summary {
   margin-bottom: 24px;
-  color: variants.$color-gray;
+  color: variants.$color-dark;
   font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status button,
+  .empty a {
+    transition: none;
+  }
 }
 
 .empty {

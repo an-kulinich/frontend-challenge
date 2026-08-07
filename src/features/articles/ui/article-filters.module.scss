@@ -29,6 +29,12 @@
   background: variants.$color-white;
   font: inherit;
   font-weight: 400;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field select:hover:not(:disabled) {
+  border-color: variants.$color-dark;
 }
 
 .field select:focus-visible,
@@ -53,14 +59,19 @@
     background 160ms ease;
 }
 
-.reset:hover {
+.reset:hover:not(:disabled) {
   color: variants.$color-white;
   background: variants.$color-primary;
 }
 
+.field select:disabled,
 .reset:disabled {
   opacity: 0.55;
   cursor: wait;
+}
+
+.reset:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 @media (max-width: 760px) {
@@ -82,5 +93,12 @@
 @media (max-width: 600px) {
   .filters {
     padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field select,
+  .reset {
+    transition: none;
   }
 }

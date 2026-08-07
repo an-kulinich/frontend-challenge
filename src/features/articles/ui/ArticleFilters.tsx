@@ -34,11 +34,17 @@ export function ArticleFilters({
   };
 
   return (
-    <form className={styles.filters} onSubmit={(event) => event.preventDefault()}>
+    <form
+      className={styles.filters}
+      aria-busy={isPending}
+      aria-label="Фильтры каталога"
+      onSubmit={(event) => event.preventDefault()}
+    >
       <label className={styles.field}>
         <span>Категория</span>
         <select
           name="category"
+          disabled={isPending}
           value={filters.category ?? ""}
           onChange={handleChange}
         >
@@ -55,6 +61,7 @@ export function ArticleFilters({
         <span>Регион</span>
         <select
           name="region"
+          disabled={isPending}
           value={filters.region ?? ""}
           onChange={handleChange}
         >

@@ -143,6 +143,7 @@ export function useArticleSearch(locale: Locale) {
     handleSubmit,
     inputId,
     isPanelVisible,
+    isRetrying: articles.isFetching,
     listboxId,
     openResults: () => setIsOpen(true),
     query,

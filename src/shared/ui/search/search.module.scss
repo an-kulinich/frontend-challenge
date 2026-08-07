@@ -7,6 +7,7 @@ $result-row-height: 51px;
   display: flex;
   align-items: center;
   width: 630px;
+  max-width: 100%;
   height: 60px;
   gap: 12px;
   padding: 8px 20px;
@@ -116,12 +117,28 @@ $result-row-height: 51px;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
-.status button:hover,
+.status button:hover:not(:disabled),
 .status button:focus-visible {
   color: variants.$color-white;
   background: variants.$color-primary;
   outline: 2px solid variants.$color-primary;
   outline-offset: 2px;
+}
+
+.status button:active:not(:disabled) {
+  opacity: 0.72;
+}
+
+.status button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list a,
+  .status button {
+    transition: none;
+  }
 }
 
 .label {

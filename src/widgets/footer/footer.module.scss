@@ -117,6 +117,13 @@
   opacity: 0.72;
 }
 
+.logoLink:active,
+.navigation a:active,
+.advertisement a:active,
+.developer:active {
+  opacity: 0.56;
+}
+
 .logoLink:focus-visible,
 .navigation a:focus-visible,
 .advertisement a:focus-visible,
@@ -129,6 +136,11 @@
 .socialLink:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 14px rgb(0 0 0 / 18%);
+}
+
+.socialLink:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 @media (max-width: 1023px) {

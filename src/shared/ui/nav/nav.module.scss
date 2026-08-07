@@ -45,10 +45,28 @@
 .links a {
   display: inline-block;
   padding: 12px 0;
+  border-radius: 2px;
   transition: color 180ms ease, opacity 180ms ease;
 }
 
 .links a:hover,
-.links a:focus-visible {
+.links a[aria-current="page"] {
   color: variants.$color-primary;
+}
+
+.logoLink:focus-visible,
+.links a:focus-visible {
+  outline: 2px solid variants.$color-white;
+  outline-offset: 4px;
+}
+
+.logoLink:active,
+.links a:active {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
 }

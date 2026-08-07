@@ -100,8 +100,14 @@ export function ArticleDetails({ locale, slug }: ArticleDetailsProps) {
           <p>{errorContent.description}</p>
           <div className={styles.errorActions}>
             {errorContent.canRetry && (
-              <button type="button" onClick={() => articleQuery.refetch()}>
-                Попробовать ещё раз
+              <button
+                type="button"
+                disabled={articleQuery.isFetching}
+                onClick={() => articleQuery.refetch()}
+              >
+                {articleQuery.isFetching
+                  ? "Повторяем загрузку…"
+                  : "Попробовать ещё раз"}
               </button>
             )}
             <Link href={catalogHref}>Перейти ко всем статьям</Link>

@@ -6,7 +6,7 @@ import { Footer } from "@/widgets/footer/Footer";
 import { Header } from "@/widgets/header/Header";
 import { assertLocale, locales } from "@/lib/locale/routing";
 
-import "../globals.css";
+import "../globals.scss";
 
 const robotoFlex = Roboto_Flex({
   variable: "--font-roboto-flex",

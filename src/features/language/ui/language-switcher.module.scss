@@ -29,6 +29,16 @@
   font: inherit;
   text-transform: uppercase;
   cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.switcher select:hover {
+  border-color: variants.$color-white;
+  background: rgb(0 0 0 / 40%);
+}
+
+.switcher select:active {
+  background: rgb(0 0 0 / 56%);
 }
 
 .switcher select:focus-visible {
@@ -39,4 +49,10 @@
 .switcher option {
   color: variants.$color-dark;
   background: variants.$color-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher select {
+    transition: none;
+  }
 }
