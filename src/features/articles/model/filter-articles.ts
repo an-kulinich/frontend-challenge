@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/locale/routing";
 import {
   type Article,
-} from "@/types/article";
+} from "@/features/articles/model/types";
 
 import { normalizeSearchValue } from "./search-articles";
 

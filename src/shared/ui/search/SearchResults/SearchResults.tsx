@@ -1,7 +1,7 @@
 import Link from "next/link";
 
+import type { Article } from "@/features/articles";
 import type { Locale } from "@/lib/locale/routing";
-import type { Article } from "@/types/article";
 
 import styles from "./search-results.module.scss";
 

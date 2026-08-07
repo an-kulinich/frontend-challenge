@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/locale/routing";
-import type { Article } from "@/types/article";
+import type { Article } from "@/features/articles/model/types";
 
 export function normalizeSearchValue(value: string, locale: Locale) {
   return value.trim().replace(/\s+/g, " ").toLocaleLowerCase(locale);

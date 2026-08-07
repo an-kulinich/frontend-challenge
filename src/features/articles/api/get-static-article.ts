@@ -1,7 +1,7 @@
 import "server-only";
 
 import articlesData from "../../../../public/mock-articles.json";
-import type { Article } from "@/types/article";
+import type { Article } from "@/features/articles/model/types";
 
 const articles = articlesData as Article[];
 

@@ -2,7 +2,7 @@ import type {
   ArticleCategory,
   ArticleRegion,
   LocalizedText,
-} from "@/types/article";
+} from "@/features/articles/model/types";
 
 export const categoryLabels: Record<ArticleCategory, LocalizedText> = {
   cities: { be: "Гарады", ru: "Города", en: "Cities" },

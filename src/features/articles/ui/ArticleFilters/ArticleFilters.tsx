@@ -6,7 +6,10 @@ import {
 } from "@/features/articles/model/article-labels";
 import type { ArticleFilters as ArticleFiltersValue } from "@/features/articles/model/filter-articles";
 import type { Locale } from "@/lib/locale/routing";
-import { articleCategories, articleRegions } from "@/types/article";
+import {
+  articleCategories,
+  articleRegions,
+} from "@/features/articles/model/types";
 
 import styles from "./article-filters.module.scss";
 

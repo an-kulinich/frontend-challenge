@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
+import type { Article } from "@/features/articles";
 import { assertLocale } from "@/lib/locale/routing";
 import { Card } from "@/shared/ui/card/Card";
-import type { Article } from "@/types/article";
 
 import styles from "./home.module.scss";
 

@@ -5,9 +5,9 @@ import {
   categoryLabels,
   regionLabels,
 } from "@/features/articles/model/article-labels";
+import type { Article } from "@/features/articles";
 import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton/BookmarkButton";
 import type { Locale } from "@/lib/locale/routing";
-import type { Article } from "@/types/article";
 
 import styles from "./card.module.scss";
 

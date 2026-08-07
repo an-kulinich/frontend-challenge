@@ -1,4 +1,4 @@
-import type { Article } from "@/types/article";
+import type { Article } from "@/features/articles/model/types";
 
 const articlesUrl = "/mock-articles.json";
 
