@@ -1,0 +1,104 @@
+@use "../../../../_styles/variants" as variants;
+
+.filters {
+  display: flex;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 48px;
+  padding: 28px;
+  border: 1px solid rgb(130 130 130 / 35%);
+  border-radius: 4px;
+}
+
+.field {
+  display: grid;
+  flex: 0 1 240px;
+  gap: 8px;
+  color: variants.$color-dark;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.field select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid variants.$color-gray;
+  border-radius: 4px;
+  color: variants.$color-dark;
+  background: variants.$color-white;
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field select:hover:not(:disabled) {
+  border-color: variants.$color-dark;
+}
+
+.field select:focus-visible,
+.reset:focus-visible {
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 2px;
+}
+
+.reset {
+  margin-left: auto;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid variants.$color-primary;
+  border-radius: 4px;
+  color: variants.$color-primary;
+  background: variants.$color-white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.reset:hover:not(:disabled) {
+  color: variants.$color-white;
+  background: variants.$color-primary;
+}
+
+.field select:disabled,
+.reset:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.reset:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@media (max-width: 760px) {
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .field {
+    width: 100%;
+  }
+
+  .reset {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field select,
+  .reset {
+    transition: none;
+  }
+}

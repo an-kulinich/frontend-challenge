@@ -1,0 +1,89 @@
+@use "../../../../_styles/variants" as variants;
+
+.grid {
+  display: grid;
+  gap: 64px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.status {
+  padding: 48px 0;
+  color: variants.$color-dark;
+  font-size: 18px;
+}
+
+.summary {
+  margin-bottom: 24px;
+  color: variants.$color-dark;
+  font-size: 16px;
+}
+
+.empty {
+  padding: 48px 32px;
+  border: 1px solid rgb(130 130 130 / 35%);
+  border-radius: 4px;
+  color: variants.$color-dark;
+  text-align: center;
+  font-size: 18px;
+}
+
+.empty button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.empty button:hover:not(:disabled),
+.status button:hover:not(:disabled) {
+  background: variants.$color-dark-secondary;
+}
+
+.empty button:active:not(:disabled),
+.status button:active:not(:disabled) {
+  opacity: 0.78;
+}
+
+.empty button:focus-visible,
+.status button:focus-visible {
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 3px;
+}
+
+.status button {
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.empty button:disabled,
+.status button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty button,
+  .status button {
+    transition: none;
+  }
+}

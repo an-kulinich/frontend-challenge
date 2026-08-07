@@ -1,0 +1,93 @@
+@use "../../../../_styles/variants" as variants;
+
+.button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.button:focus-visible {
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 3px;
+}
+
+.text {
+  min-width: 190px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  font-weight: 650;
+}
+
+.text.active {
+  background: variants.$color-dark-secondary;
+}
+
+.text:not(:disabled):hover {
+  background: variants.$color-dark-secondary;
+}
+
+.text.active:not(:disabled):hover {
+  background: variants.$color-primary;
+}
+
+.text:not(:disabled):active,
+.icon:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: variants.$color-white;
+  background: rgb(0 0 0 / 36%);
+}
+
+.icon:not(:disabled):hover {
+  transform: scale(1.06);
+}
+
+.icon.active {
+  color: variants.$color-primary;
+  background: variants.$color-white;
+}
+
+.heart {
+  display: block;
+  fill: transparent;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.active .heart {
+  fill: currentcolor;
+}
+
+@media (max-width: 640px) {
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

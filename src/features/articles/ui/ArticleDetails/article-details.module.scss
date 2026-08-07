@@ -1,0 +1,251 @@
+@use "../../../../_styles/variants" as variants;
+
+.container {
+  width: min(calc(100% - 48px), variants.$content-max-width);
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 64px 0 96px;
+  color: variants.$color-dark-secondary;
+}
+
+.backLink {
+  display: inline-block;
+  color: variants.$color-dark;
+  font-size: 17px;
+  transition: color 160ms ease;
+}
+
+.backLink:hover {
+  color: variants.$color-primary;
+}
+
+.backLink:focus-visible,
+.error a:focus-visible,
+.error button:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 4px;
+}
+
+.header {
+  max-width: 900px;
+  margin-top: 56px;
+}
+
+.meta,
+.eyebrow {
+  color: variants.$color-gray;
+  font-size: 18px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.meta span:last-child,
+.eyebrow {
+  color: variants.$color-primary;
+}
+
+.header h1,
+.error h1 {
+  margin-top: 18px;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 760;
+  line-height: 1.08;
+}
+
+.lead {
+  max-width: 820px;
+  margin-top: 28px;
+  color: variants.$color-gray;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.42;
+}
+
+.bookmarkSlot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.error button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 4px;
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.error button:hover:not(:disabled) {
+  background: variants.$color-dark-secondary;
+}
+
+.error button:active:not(:disabled),
+.error a:active,
+.backLink:active {
+  opacity: 0.72;
+}
+
+.error button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.media {
+  overflow: hidden;
+  margin-top: 64px;
+  border-radius: 4px;
+  background: variants.$color-gray;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.content {
+  max-width: 820px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid rgb(130 130 130 / 35%);
+  font-size: clamp(20px, 2.4vw, 25px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.loading {
+  color: variants.$color-dark;
+  font-size: 18px;
+}
+
+.skeleton {
+  display: grid;
+  max-width: 900px;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.skeleton span {
+  display: block;
+  border-radius: 4px;
+  background: rgb(130 130 130 / 18%);
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeletonMeta {
+  width: 220px;
+  height: 22px;
+}
+
+.skeletonTitle {
+  width: min(100%, 720px);
+  height: 78px;
+}
+
+.skeletonLead {
+  width: min(92%, 800px);
+  height: 72px;
+}
+
+.skeletonText,
+.skeletonTextShort {
+  height: 24px;
+}
+
+.skeletonText {
+  width: min(88%, 780px);
+  margin-top: 42px;
+}
+
+.skeletonTextShort {
+  width: min(68%, 600px);
+}
+
+.error {
+  max-width: 720px;
+  padding: 48px;
+  border: 1px solid rgb(240 27 13 / 35%);
+  border-radius: 4px;
+  background: rgb(240 27 13 / 4%);
+}
+
+.error h1 {
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.error > p:last-of-type {
+  margin-top: 20px;
+  color: variants.$color-gray;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.errorActions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.error button {
+  cursor: pointer;
+}
+
+.error a {
+  color: variants.$color-primary;
+  font-weight: 650;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(calc(100% - 32px), variants.$content-max-width);
+    padding: 40px 0 64px;
+  }
+
+  .header {
+    margin-top: 40px;
+  }
+
+  .bookmarkSlot,
+  .errorActions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .content {
+    margin-top: 48px;
+    padding-top: 36px;
+  }
+
+  .media {
+    margin-top: 48px;
+  }
+
+  .error {
+    padding: 32px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .error button,
+  .skeleton span {
+    animation: none;
+    transition: none;
+  }
+}

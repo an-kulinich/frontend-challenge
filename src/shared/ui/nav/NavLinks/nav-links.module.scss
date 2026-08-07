@@ -1,0 +1,42 @@
+@use "../../../../_styles/variants" as variants;
+
+.links {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+  color: variants.$color-white;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.links a {
+  display: inline-block;
+  padding: 12px 0;
+  border-radius: 2px;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+  color: variants.$color-primary;
+}
+
+.links a:focus-visible {
+  outline: 2px solid variants.$color-white;
+  outline-offset: 4px;
+}
+
+.links a:active {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
+}

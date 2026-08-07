@@ -1,0 +1,228 @@
+@use "../../_styles/variants" as variants;
+
+.footer {
+  color: variants.$color-white;
+  background-color: variants.$color-primary;
+}
+
+.content {
+  position: relative;
+  width: min(100% - 48px, variants.$content-max-width);
+  height: 260px;
+  margin: 0 auto;
+  padding-top: 34px;
+}
+
+.logoLink {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 50%;
+  margin-left: 25%;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.navigation a {
+  justify-self: start;
+  padding: 8px 0;
+}
+
+.advertisement {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.advertisement span {
+  font-weight: 600;
+}
+
+.socials {
+  position: absolute;
+  top: 125px;
+  left: 50%;
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.socialLink {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: variants.$color-white;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.socialLink img {
+  filter: brightness(0) saturate(100%) invert(15%) sepia(99%) saturate(5670%)
+    hue-rotate(2deg) brightness(103%) contrast(103%);
+}
+
+.copyright {
+  position: absolute;
+  bottom: 29px;
+  left: 0;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.developer {
+  position: absolute;
+  right: 0;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.logoLink,
+.navigation a,
+.advertisement a,
+.developer {
+  transition: opacity 180ms ease;
+}
+
+.logoLink:hover,
+.navigation a:hover,
+.advertisement a:hover,
+.developer:hover {
+  opacity: 0.72;
+}
+
+.logoLink:active,
+.navigation a:active,
+.advertisement a:active,
+.developer:active {
+  opacity: 0.56;
+}
+
+.logoLink:focus-visible,
+.navigation a:focus-visible,
+.advertisement a:focus-visible,
+.socialLink:focus-visible,
+.developer:focus-visible {
+  outline: 2px solid variants.$color-white;
+  outline-offset: 4px;
+}
+
+.socialLink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgb(0 0 0 / 18%);
+}
+
+.socialLink:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+@media (max-width: 1023px) {
+  .navigation {
+    margin-right: 190px;
+    margin-left: 190px;
+    width: auto;
+  }
+
+  .advertisement {
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    width: min(100% - 32px, variants.$content-max-width);
+    height: auto;
+    padding: 38px 0 34px;
+  }
+
+  .logoLink,
+  .advertisement,
+  .socials,
+  .copyright,
+  .developer {
+    position: static;
+  }
+
+  .logoLink {
+    justify-self: start;
+    padding: 0;
+  }
+
+  .navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 40px;
+    width: auto;
+    margin: 0;
+  }
+
+  .navigation a {
+    padding: 0;
+  }
+
+  .advertisement {
+    gap: 8px;
+  }
+
+  .socials {
+    flex-wrap: wrap;
+    gap: 16px;
+    transform: none;
+  }
+
+  .socialLink {
+    width: 44px;
+    height: 44px;
+  }
+
+  .copyright {
+    order: 5;
+  }
+
+  .developer {
+    order: 6;
+    justify-self: start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoLink,
+  .navigation a,
+  .advertisement a,
+  .socialLink,
+  .developer {
+    transition: none;
+  }
+}

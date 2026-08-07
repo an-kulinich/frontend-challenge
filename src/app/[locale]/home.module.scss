@@ -1,0 +1,96 @@
+@use "../../_styles/variants" as variants;
+
+.page {
+  width: min(100% - 48px, variants.$content-max-width);
+  margin: 56px auto 96px;
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: variants.$color-primary;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  color: variants.$color-dark;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+}
+
+.catalogLink {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid variants.$color-primary;
+  border-radius: 2px;
+  color: variants.$color-primary;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.catalogLink:hover {
+  color: variants.$color-white;
+  background-color: variants.$color-primary;
+}
+
+.catalogLink:active {
+  transform: translateY(1px);
+}
+
+.catalogLink:focus-visible {
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 4px;
+}
+
+.grid {
+  display: grid;
+  gap: 64px 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 32px, variants.$content-max-width);
+    margin-top: 32px;
+    margin-bottom: 64px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogLink {
+    transition: none;
+  }
+}

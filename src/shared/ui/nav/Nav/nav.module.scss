@@ -1,0 +1,38 @@
+@use "../../../../_styles/variants" as variants;
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 72px;
+  border-bottom: 1px solid rgb(255 255 255 / 36%);
+}
+
+.logoLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.logoSport {
+  color: variants.$color-primary;
+}
+
+.logoHub {
+  color: variants.$color-white;
+}
+
+.logoLink:focus-visible {
+  outline: 2px solid variants.$color-white;
+  outline-offset: 4px;
+}
+
+.logoLink:active {
+  opacity: 0.72;
+}

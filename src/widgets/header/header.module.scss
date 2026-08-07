@@ -1,0 +1,31 @@
+@use "../../_styles/variants" as variants;
+
+.header {
+  position: relative;
+  height: 516px;
+  overflow: hidden;
+  color: variants.$color-white;
+  background:
+    linear-gradient(rgb(0 19 38 / 48%), rgb(0 19 38 / 48%)),
+    url("/img/bg-header-image.png") center / cover no-repeat;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 48px, variants.$content-max-width);
+  height: 516px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .content {
+    width: min(100% - 32px, variants.$content-max-width);
+  }
+}
+
+.searchWrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 188px;
+}

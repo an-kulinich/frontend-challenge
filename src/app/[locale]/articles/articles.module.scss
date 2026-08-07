@@ -1,0 +1,36 @@
+@use "../../../_styles/variants" as variants;
+
+.page {
+  width: min(100% - 48px, variants.$content-max-width);
+  margin: 0 auto;
+  padding: 80px 0 96px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: variants.$color-primary;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-bottom: 48px;
+  color: variants.$color-black;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+.loading {
+  padding: 48px 0;
+  color: variants.$color-dark;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(100% - 32px, variants.$content-max-width);
+    padding: 56px 0 72px;
+  }
+}

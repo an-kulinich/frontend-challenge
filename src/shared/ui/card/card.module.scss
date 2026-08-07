@@ -1,0 +1,119 @@
+@use "../../../_styles/variants" as variants;
+
+.card {
+  width: 100%;
+  color: variants.$color-dark-secondary;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: variants.$color-gray;
+}
+
+.media > a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.bookmark {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  right: 24px;
+}
+
+.content {
+  padding-top: 28px;
+}
+
+.meta {
+  color: variants.$color-dark;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.category {
+  color: variants.$color-dark-secondary;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 920px;
+  margin-top: 16px;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.18;
+}
+
+.title a {
+  transition: color 160ms ease;
+}
+
+.title a:hover {
+  color: variants.$color-primary;
+}
+
+.title a:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid variants.$color-primary;
+  outline-offset: 4px;
+}
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 960px;
+  margin-top: 14px;
+  color: variants.$color-gray;
+  font-size: clamp(20px, 2.8vw, 28px);
+  line-height: 1.38;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.title a:active {
+  opacity: 0.72;
+}
+
+@media (max-width: 640px) {
+  .bookmark {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .content {
+    padding-top: 18px;
+  }
+
+  .meta {
+    font-size: 14px;
+  }
+
+  .title {
+    margin-top: 10px;
+    font-size: 28px;
+  }
+
+  .excerpt {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title a {
+    transition: none;
+  }
+}
