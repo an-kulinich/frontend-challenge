@@ -146,7 +146,7 @@ export function ArticleDetails({ locale, slug }: ArticleDetailsProps) {
       <div className={styles.media}>
         <Image
           className={styles.image}
-          src="/article-placeholder.png"
+          src="/img/article-placeholder.png"
           alt=""
           width={1672}
           height={941}

@@ -20,7 +20,7 @@ type CardProps = {
 export function Card({
   article,
   locale,
-  imageSrc = "/article-placeholder.png",
+  imageSrc = "/img/article-placeholder.png",
 }: CardProps) {
   const articleHref = `/${locale}/article/${article.slug}`;
 

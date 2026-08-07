@@ -33,7 +33,7 @@ export function Search({ locale }: SearchProps) {
         Поиск по статьям
       </label>
       <span className={styles.icon} aria-hidden>
-        <Image src="/search.svg" alt="" width={16} height={16} aria-hidden />
+        <Image src="/icons/search.svg" alt="" width={16} height={16} aria-hidden />
       </span>
       <input
         id={search.inputId}

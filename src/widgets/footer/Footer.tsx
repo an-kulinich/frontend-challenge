@@ -6,13 +6,13 @@ import type { Locale } from "@/lib/locale/routing";
 import styles from "./footer.module.scss";
 
 const socialLinks = [
-  { href: "https://vk.com", icon: "/vk.svg", label: "ВКонтакте" },
-  { href: "https://facebook.com", icon: "/facebook.svg", label: "Facebook" },
-  { href: "https://instagram.com", icon: "/instagram.svg", label: "Instagram" },
-  { href: "https://youtube.com", icon: "/youtube.svg", label: "YouTube" },
-  { href: "https://telegram.org", icon: "/telegram.svg", label: "Telegram" },
-  { href: "https://tiktok.com", icon: "/tiktok.svg", label: "TikTok" },
-  { href: "https://x.com", icon: "/twitter.svg", label: "X" },
+  { href: "https://vk.com", icon: "/icons/vk.svg", label: "ВКонтакте" },
+  { href: "https://facebook.com", icon: "/icons/facebook.svg", label: "Facebook" },
+  { href: "https://instagram.com", icon: "/icons/instagram.svg", label: "Instagram" },
+  { href: "https://youtube.com", icon: "/icons/youtube.svg", label: "YouTube" },
+  { href: "https://telegram.org", icon: "/icons/telegram.svg", label: "Telegram" },
+  { href: "https://tiktok.com", icon: "/icons/tiktok.svg", label: "TikTok" },
+  { href: "https://x.com", icon: "/icons/twitter.svg", label: "X" },
 ] as const;
 
 type FooterProps = {
@@ -67,7 +67,7 @@ export const Footer = ({ locale }: FooterProps) => {
           target="_blank"
           rel="noreferrer"
         >
-          <Image src="/pras-logo.svg" alt="PRAS" width={73} height={17} />
+          <Image src="/icons/pras-logo.svg" alt="PRAS" width={73} height={17} />
           <span>Разработка сайта — компания PRAS</span>
         </a>
       </div>
