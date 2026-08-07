@@ -1,4 +1,6 @@
 import articlesData from "../../../public/mock-articles.json";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 
 import { assertLocale } from "@/lib/locale/routing";
@@ -24,6 +26,12 @@ function getRandomArticles(items: readonly Article[], count: number) {
   return shuffledArticles.slice(0, count);
 }
 
+export const metadata: Metadata = {
+  title: "Главная",
+  description:
+    "Избранные материалы об истории, культуре, городах и людях Беларуси.",
+};
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   assertLocale(locale);
@@ -32,12 +40,23 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const randomArticles = getRandomArticles(articles, 4);
 
   return (
-    <div className={styles.page}>
+    <section className={styles.page} aria-labelledby="featured-title">
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>История и культура Беларуси</p>
+          <h1 id="featured-title">Подборка статей</h1>
+        </div>
+        <Link className={styles.catalogLink} href={`/${locale}/articles`}>
+          Смотреть все статьи
+          <span aria-hidden>→</span>
+        </Link>
+      </header>
+
       <div className={styles.grid}>
         {randomArticles.map((article) => (
           <Card key={article.id} article={article} locale={locale} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
