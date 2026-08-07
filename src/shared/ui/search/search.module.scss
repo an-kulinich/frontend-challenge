@@ -1,6 +1,7 @@
 @use "../../../_styles/variants" as variants;
 
 .search {
+  position: relative;
   display: flex;
   align-items: center;
   width: 630px;
@@ -60,6 +61,75 @@
 
 .search input::-webkit-search-cancel-button {
   filter: invert(1);
+}
+
+.results {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 12px);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid variants.$color-gray;
+  border-radius: 20px;
+  color: variants.$color-dark;
+  background: variants.$color-white;
+  box-shadow: 0 16px 36px rgb(0 0 0 / 24%);
+}
+
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid rgb(130 130 130 / 28%);
+}
+
+.list a {
+  display: block;
+  padding: 15px 22px;
+  color: variants.$color-dark;
+  font-size: 15px;
+  line-height: 1.35;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.list a:hover,
+.list a:focus-visible,
+.list .activeResult {
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  outline: 0;
+}
+
+.status {
+  padding: 18px 22px;
+  color: variants.$color-dark;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.status button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px solid variants.$color-primary;
+  border-radius: 16px;
+  color: variants.$color-primary;
+  background: variants.$color-white;
+  cursor: pointer;
+  font: inherit;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.status button:hover,
+.status button:focus-visible {
+  color: variants.$color-white;
+  background: variants.$color-primary;
+  outline: 2px solid variants.$color-primary;
+  outline-offset: 2px;
 }
 
 .label {
