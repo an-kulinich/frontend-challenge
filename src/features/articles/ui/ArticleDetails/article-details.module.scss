@@ -1,4 +1,4 @@
-@use "../../../_styles/variants" as variants;
+@use "../../../../_styles/variants" as variants;
 
 .container {
   width: min(calc(100% - 48px), variants.$content-max-width);

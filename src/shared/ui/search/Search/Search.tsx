@@ -7,7 +7,7 @@ import { useArticleSearch } from "@/hooks/useArticleSearch";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import type { Locale } from "@/lib/locale/routing";
 
-import { SearchResults } from "./SearchResults";
+import { SearchResults } from "../SearchResults/SearchResults";
 import styles from "./search.module.scss";
 
 type SearchProps = {

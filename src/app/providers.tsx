@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
-import { BookmarksHydration } from "@/features/bookmarks/ui/BookmarksHydration";
+import { BookmarksHydration } from "@/features/bookmarks/ui/BookmarksHydration/BookmarksHydration";
 
 type ProvidersProps = {
   children: ReactNode;

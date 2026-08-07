@@ -5,7 +5,7 @@ import {
   categoryLabels,
   regionLabels,
 } from "@/features/articles/model/article-labels";
-import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton";
+import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton/BookmarkButton";
 import type { Locale } from "@/lib/locale/routing";
 import type { Article } from "@/types/article";
 

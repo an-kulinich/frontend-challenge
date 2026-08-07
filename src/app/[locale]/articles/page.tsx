@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { ArticleCatalog } from "@/features/articles/ui/ArticleCatalog";
+import { ArticleCatalog } from "@/features/articles/ui/ArticleCatalog/ArticleCatalog";
 import { assertLocale } from "@/lib/locale/routing";
 
 import styles from "./articles.module.scss";

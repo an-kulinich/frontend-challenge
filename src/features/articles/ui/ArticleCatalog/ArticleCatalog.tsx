@@ -7,12 +7,12 @@ import { useState } from "react";
 import type { Locale } from "@/lib/locale/routing";
 import { Card } from "@/shared/ui/card/Card";
 
-import { articlesQueryOptions } from "../api/articles-query";
+import { articlesQueryOptions } from "../../api/articles-query";
 import {
   filterArticles,
   type ArticleFilters as ArticleFiltersValue,
-} from "../model/filter-articles";
-import { ArticleFilters } from "./ArticleFilters";
+} from "../../model/filter-articles";
+import { ArticleFilters } from "../ArticleFilters/ArticleFilters";
 import styles from "./article-catalog.module.scss";
 
 type ArticleCatalogProps = {

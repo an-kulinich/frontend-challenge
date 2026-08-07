@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/features/language/ui/LanguageSwitcher";
 import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./nav.module.scss";
-import { NavLinks } from "./NavLinks";
+import { NavLinks } from "../NavLinks/NavLinks";
 
 type NavProps = {
   locale: Locale;

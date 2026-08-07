@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { BookmarksList } from "@/features/bookmarks/ui/BookmarksList";
+import { BookmarksList } from "@/features/bookmarks/ui/BookmarksList/BookmarksList";
 import { assertLocale } from "@/lib/locale/routing";
 
 import styles from "./bookmarks.module.scss";

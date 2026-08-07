@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/lib/locale/routing";
-import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton";
+import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton/BookmarkButton";
 
-import { articleQueryOptions } from "../api/articles-query";
-import { categoryLabels, regionLabels } from "../model/article-labels";
+import { articleQueryOptions } from "../../api/articles-query";
+import { categoryLabels, regionLabels } from "../../model/article-labels";
 import styles from "./article-details.module.scss";
 
 type ArticleDetailsProps = {

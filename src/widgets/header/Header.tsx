@@ -1,5 +1,5 @@
-import { Nav } from "@/shared/ui/nav/Nav";
-import { Search } from "@/shared/ui/search/Search";
+import { Nav } from "@/shared/ui/nav/Nav/Nav";
+import { Search } from "@/shared/ui/search/Search/Search";
 import type { Locale } from "@/lib/locale/routing";
 
 import styles from "./header.module.scss";

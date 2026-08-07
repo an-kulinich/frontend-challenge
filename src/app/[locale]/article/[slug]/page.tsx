@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { getStaticArticle } from "@/features/articles/api/get-static-article";
-import { ArticleDetails } from "@/features/articles/ui/ArticleDetails";
+import { ArticleDetails } from "@/features/articles/ui/ArticleDetails/ArticleDetails";
 import { assertLocale } from "@/lib/locale/routing";
 
 export async function generateMetadata({

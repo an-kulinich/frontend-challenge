@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import type { Locale } from "@/lib/locale/routing";
 
-import styles from "./nav.module.scss";
+import styles from "./nav-links.module.scss";
 
 type NavLinksProps = {
   locale: Locale;
