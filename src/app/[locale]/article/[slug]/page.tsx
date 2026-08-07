@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/page-placeholder/PagePlaceholder";
+import { ArticleNotFoundError } from "@/features/articles/api/get-articles";
+import { getStaticArticle } from "@/features/articles/api/get-static-article";
+import { ArticleDetails } from "@/features/articles/ui/ArticleDetails";
 import { assertLocale } from "@/lib/locale/routing";
 
 export async function generateMetadata({
@@ -9,10 +11,27 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   assertLocale(locale);
 
-  return {
-    title: `Страница статьи: ${slug}`,
-    description: "Материал об истории и культуре Беларуси.",
-  };
+  try {
+    const article = getStaticArticle(slug);
+
+    return {
+      title: article.title[locale],
+      description: article.excerpt[locale],
+    };
+  } catch (error) {
+    if (error instanceof ArticleNotFoundError) {
+      return {
+        title: "Статья не найдена",
+        description: "Запрошенный материал отсутствует в каталоге.",
+        robots: { index: false, follow: false },
+      };
+    }
+
+    return {
+      title: "Ошибка загрузки статьи",
+      description: "Не удалось получить данные материала.",
+    };
+  }
 }
 
 export default async function ArticlePage({
@@ -21,16 +40,5 @@ export default async function ArticlePage({
   const { locale, slug } = await params;
   assertLocale(locale);
 
-  return (
-    <PagePlaceholder
-      locale={locale}
-      route={`/${locale}/article/${slug}`}
-      slug={slug}
-      eyebrow="Статья"
-      title="Страница статьи"
-      description="Материал об истории и культуре Беларуси."
-      identifier={`Идентификатор: ${slug}`}
-      backLabel="На главную"
-    />
-  );
+  return <ArticleDetails locale={locale} slug={slug} />;
 }

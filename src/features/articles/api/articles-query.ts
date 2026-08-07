@@ -12,21 +12,30 @@ export const articleQueryKeys = {
 export const articlesQueryOptions = queryOptions({
   queryKey: articleQueryKeys.list(),
   queryFn: ({ signal }) => getArticles({ signal }),
+  networkMode: "always",
   retry: false,
 });
 
 export function articleQueryOptions(slug: string | undefined) {
   return queryOptions({
     queryKey: articleQueryKeys.detail(slug),
-    queryFn: async ({ client }) => {
+    queryFn: async ({ client, signal }) => {
       if (!slug?.trim()) {
         return getArticle([], slug);
       }
 
-      const articles = await client.ensureQueryData(articlesQueryOptions);
+      const cachedArticles = client.getQueryData(
+        articlesQueryOptions.queryKey,
+      );
+      const articles = cachedArticles ?? (await getArticles({ signal }));
+
+      if (cachedArticles === undefined) {
+        client.setQueryData(articlesQueryOptions.queryKey, articles);
+      }
 
       return getArticle(articles, slug);
     },
+    networkMode: "always",
     retry: false,
   });
 }

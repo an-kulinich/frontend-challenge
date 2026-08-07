@@ -85,6 +85,18 @@ function hasUniqueArticleIdentifiers(articles: readonly Article[]) {
   });
 }
 
+export function parseArticles(data: unknown): Article[] {
+  if (
+    !Array.isArray(data) ||
+    !data.every(isArticle) ||
+    !hasUniqueArticleIdentifiers(data)
+  ) {
+    throw new ArticlesFormatError();
+  }
+
+  return data;
+}
+
 type GetArticlesOptions = {
   signal?: AbortSignal;
 };
@@ -108,15 +120,7 @@ export async function getArticles({
     );
   }
 
-  if (
-    !Array.isArray(data) ||
-    !data.every(isArticle) ||
-    !hasUniqueArticleIdentifiers(data)
-  ) {
-    throw new ArticlesFormatError();
-  }
-
-  return data;
+  return parseArticles(data);
 }
 
 export function getArticle(
