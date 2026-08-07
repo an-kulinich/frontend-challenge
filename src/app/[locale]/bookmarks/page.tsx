@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/page-placeholder/PagePlaceholder";
+import { BookmarksList } from "@/features/bookmarks/ui/BookmarksList";
 import { assertLocale } from "@/lib/locale/routing";
+
+import styles from "./bookmarks.module.scss";
 
 export async function generateMetadata({
   params,
@@ -20,13 +22,15 @@ export default async function BookmarksPage({ params }: PageProps<"/[locale]/boo
   assertLocale(locale);
 
   return (
-    <PagePlaceholder
-      locale={locale}
-      route={`/${locale}/bookmarks`}
-      eyebrow="Закладки"
-      title="Сохранённые статьи"
-      description="Список статей, сохранённых в этом браузере."
-      backLabel="На главную"
-    />
+    <section className={styles.page} aria-labelledby="bookmarks-title">
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>Закладки</p>
+        <h1 id="bookmarks-title">Сохранённые статьи</h1>
+        <p className={styles.description}>
+          Материалы, сохранённые в этом браузере для дальнейшего чтения.
+        </p>
+      </header>
+      <BookmarksList locale={locale} />
+    </section>
   );
 }

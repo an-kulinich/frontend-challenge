@@ -5,6 +5,7 @@ import {
   categoryLabels,
   regionLabels,
 } from "@/features/articles/model/article-labels";
+import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton";
 import type { Locale } from "@/lib/locale/routing";
 import type { Article } from "@/types/article";
 
@@ -35,9 +36,13 @@ export function Card({
             sizes="(max-width: 768px) 100vw, 976px"
           />
         </Link>
-        <span className={styles.bookmark} aria-hidden>
-          <Image src="/heart.svg" alt="" width={40} height={40} aria-hidden />
-        </span>
+        <div className={styles.bookmark}>
+          <BookmarkButton
+            articleId={article.id}
+            articleTitle={article.title[locale]}
+            variant="icon"
+          />
+        </div>
       </div>
 
       <div className={styles.content}>

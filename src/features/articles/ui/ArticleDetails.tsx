@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/lib/locale/routing";
+import { BookmarkButton } from "@/features/bookmarks/ui/BookmarkButton";
 
 import { articleQueryOptions } from "../api/articles-query";
 import {
@@ -129,14 +130,10 @@ export function ArticleDetails({ locale, slug }: ArticleDetailsProps) {
           {article.excerpt[locale]}
         </p>
         <div className={styles.bookmarkSlot}>
-          <button
-            type="button"
-            disabled
-            aria-describedby="bookmark-status"
-          >
-            В закладки
-          </button>
-          <span id="bookmark-status">Функция появится на следующем этапе</span>
+          <BookmarkButton
+            articleId={article.id}
+            articleTitle={article.title[locale]}
+          />
         </div>
       </header>
 

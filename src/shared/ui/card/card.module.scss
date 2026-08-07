@@ -29,12 +29,6 @@
   z-index: 1;
   top: 24px;
   right: 24px;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 16%);
 }
 
 .content {
@@ -92,11 +86,6 @@
     right: 12px;
     width: 40px;
     height: 40px;
-  }
-
-  .bookmark img {
-    width: 32px;
-    height: 32px;
   }
 
   .content {

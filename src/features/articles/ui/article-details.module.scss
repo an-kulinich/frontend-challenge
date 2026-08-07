@@ -68,7 +68,6 @@
   margin-top: 36px;
 }
 
-.bookmarkSlot button,
 .error button {
   padding: 12px 20px;
   border: 0;
@@ -77,16 +76,6 @@
   background: variants.$color-primary;
   font: inherit;
   font-weight: 650;
-}
-
-.bookmarkSlot button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.bookmarkSlot span {
-  color: variants.$color-gray;
-  font-size: 14px;
 }
 
 .media {
